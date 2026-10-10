@@ -3,8 +3,8 @@ layout: null
 excluded_in_search: true
 ---
 /* =====================================================================
-   gscode Community Wiki — Datum theme
-   The gscode design system (see gscode-assetplace/src/app.css) applied to
+   BO3 Mod Tools Wiki — Datum theme
+   The BO3 Mod Tools design system (see gscode-assetplace/src/app.css) applied to
    a Jekyll site. Dark is the native mode. Nothing is round: corners are
    chamfered with clip-path, edges are 1px hairlines, emphasis is a weight
    change, motion is short and never bouncy.
@@ -446,6 +446,84 @@ tr:hover td { background: var(--wash-hover); }
 /* ---------- App shell ---------- */
 .app { position: relative; z-index: 1; min-height: 100vh; width: 100%; }
 
+/* ---------- Brand bar: shared strip above the wiki header ---------- */
+.brandbar {
+  position: relative;
+  z-index: 101;
+  height: 36px;
+  background: var(--panel);
+  box-shadow: inset 0 -1px 0 var(--edge);
+}
+.brandbar__inner {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 24px;
+  gap: 18px;
+}
+.brandbar__name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  color: var(--chalk);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: color var(--t);
+}
+.brandbar__name:hover { color: var(--teal); text-decoration: none; }
+.brandbar .brand-mark { width: 20px; height: 20px; flex: none; }
+.brandbar__links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+.brandbar__links::-webkit-scrollbar { display: none; }
+.brandbar__links a,
+.brandbar__discord {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 6px;
+  height: 100%;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color var(--t);
+}
+.brandbar__links a:hover,
+.brandbar__discord:hover { color: var(--teal); text-decoration: none; }
+.brandbar__links a.is-current { color: var(--teal); box-shadow: inset 0 -2px 0 var(--teal); }
+.brandbar__discord {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+@media (max-width: 640px) {
+  .brandbar__inner { padding: 0 16px; gap: 14px; }
+  .brandbar__discord-label { display: none; }
+}
+@media (max-width: 400px) {
+  .brandbar__word { display: none; }
+}
+
 /* ---------- Header — the bar sits on raise with a hairline bottom edge ---------- */
 .site-header {
   position: sticky;
@@ -501,14 +579,7 @@ tr:hover td { background: var(--wash-hover); }
   transition: color var(--t);
 }
 .nav a:hover, .nav a.active { color: var(--teal); text-decoration: none; }
-.nav .ext, .ecosystem .ext, .footer-links .ext { color: var(--dim); font-size: 10px; }
-
-.ecosystem {
-  gap: 16px;
-  padding-left: 16px;
-  box-shadow: inset 1px 0 0 var(--edge);
-  align-self: stretch;
-}
+.nav .ext, .footer-links .ext { color: var(--dim); font-size: 10px; }
 
 .header-spacer { flex: 1; }
 
@@ -1073,6 +1144,17 @@ tr:hover td { background: var(--wash-hover); }
   align-items: center;
   justify-content: space-between;
   gap: 12px 20px;
+}
+.site-footer__legal {
+  flex: 1 0 100%;
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--edge);
+  max-width: 90ch;
+  font-weight: 400;
+  letter-spacing: var(--tracking-data);
+  text-transform: none;
+  line-height: 1.6;
 }
 .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
 .footer-links a { color: var(--muted); text-decoration: none; display: inline-flex; align-items: center; gap: 3px; transition: color var(--t); }
@@ -1766,7 +1848,6 @@ a.badge:hover { color: var(--teal); box-shadow: inset 0 0 0 1px var(--steel); }
     box-shadow: var(--shadow-overlay);
   }
   .toc-rail.open { transform: translateX(0); transition-duration: 250ms; transition-timing-function: var(--ease-out-expo); }
-  .ecosystem { display: none; }
 }
 
 @media (max-width: 1000px) {
