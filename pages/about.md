@@ -5,9 +5,9 @@ permalink: /about/
 description: A community-driven knowledge base for modding Call of Duty.
 ---
 
-The **gscode Community Wiki** is a community-driven knowledge base for modding Call of Duty. We focus primarily on Call of Duty: Black Ops III but welcome contributions for any title in the franchise.
+The **BO3 Mod Tools Wiki** is a community-driven knowledge base for modding Call of Duty. We focus primarily on Call of Duty: Black Ops III but welcome contributions for any title in the franchise.
 
-This site is published with [Jekyll](https://jekyllrb.com/) on Datum, the gscode design system, with no off-the-shelf framework dependencies.
+This site is published with [Jekyll](https://jekyllrb.com/) on Datum, the BO3 Mod Tools design system, with no off-the-shelf framework dependencies.
 
 The wiki was originally developed by **Philip/Scobalula**. It is now maintained by **Blakintosh**, **Kingslayer Kyle** and the community.
 

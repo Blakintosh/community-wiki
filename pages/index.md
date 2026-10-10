@@ -1,6 +1,6 @@
 ---
 layout: home
-title: Community Wiki
+title: BO3 Mod Tools Wiki
 permalink: /
 show_breadcrumbs: false
 flush: true
@@ -22,7 +22,7 @@ hero:
     <span class="eyebrow">02 · About the wiki</span>
     <h2 id="about-heading">A single home for CoD modding knowledge</h2>
     <p>Technical and general information on modding Call of Duty, with a primary focus on <strong>Black Ops III</strong> — the only title in the franchise to ship official mod tools — while welcoming contributions for any other CoD title, including those without an official SDK.</p>
-    <blockquote>This wiki is <strong>not affiliated</strong> with Activision or the developers. Maintained by modders, for modders.</blockquote>
+    <blockquote>Maintained by modders, for modders.</blockquote>
   </section>
 
   <section aria-labelledby="contrib-heading">

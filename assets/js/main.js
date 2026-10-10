@@ -2,7 +2,7 @@
 exclude_in_search: true
 layout: null
 ---
-/* gscode Community Wiki — theme JS (vanilla, no dependencies) */
+/* BO3 Mod Tools Wiki — theme JS (vanilla, no dependencies) */
 (function () {
   'use strict';
 

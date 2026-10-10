@@ -2,11 +2,11 @@
 <img src="assets/img/logo_big.png">
 </p>
 
-<h1 align="center">Welcome to the gscode Community Wiki</h1>
+<h1 align="center">Welcome to the BO3 Mod Tools Wiki</h1>
 
-Welcome to the main repository for the gscode Community Wiki. Our goal with this site is to provide a wiki dedicated to technical and general information on modding Call of Duty. We generally focus primarily on Call of Duty: Black Ops III but are welcome to anyone to submit info for other Call of Duty titles, including those without official SDKs.
+Welcome to the main repository for the BO3 Mod Tools Wiki. Our goal with this site is to provide a wiki dedicated to technical and general information on modding Call of Duty. We generally focus primarily on Call of Duty: Black Ops III but are welcome to anyone to submit info for other Call of Duty titles, including those without official SDKs.
 
-**This wiki is not affiliated with Activision or the developers, we are modders who want to help out other modders with working with Call of Duty.**
+**BO3 Mod Tools is an independent community project. It is not affiliated with or endorsed by Activision or Treyarch. Call of Duty and Black Ops are trademarks of Activision Publishing, Inc.**
 
 # Contributing
 
