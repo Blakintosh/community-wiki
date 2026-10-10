@@ -1,0 +1,12 @@
+name: BO3 Mod Tools
+url: https://bo3modtools.com
+links:
+  - title: Tools
+    url: https://gscode.net/tools
+  - title: Library
+    url: https://gscode.net/library
+  - title: Assets
+    url: https://assets.bo3modtools.com
+  - title: Wiki
+    url: https://wiki.bo3modtools.com
+    current: true

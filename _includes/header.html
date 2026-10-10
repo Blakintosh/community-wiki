@@ -27,12 +27,5 @@
     </a>
     {% endif %}
 
-    {% if site.data.ecosystem %}
-    <nav class="nav ecosystem" aria-label="gscode ecosystem">
-      {% for link in site.data.ecosystem %}
-        <a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.title }}<span class="ext" aria-hidden="true">&#8599;</span></a>
-      {% endfor %}
-    </nav>
-    {% endif %}
   </div>
 </header>
