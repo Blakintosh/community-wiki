@@ -14,8 +14,7 @@
 # You can create any custom variable you would like, and they will be accessible
 # in the templates via {{ site.myvariable }}.
 
-title: Community Wiki
-brand: gscode
+title: BO3 Mod Tools Wiki
 email: scobalula@gmail.com
 author: Blakintosh
 original_author: Philip/Scobalula
@@ -27,7 +26,7 @@ description: > # this means to ignore newlines until "baseurl:"
 baseurl: "" # the subpath of your site, e.g. /blog
 
 # This is mostly for testing
-url: "https://wiki.codmods.com" # the base hostname & protocol for your site
+url: "https://wiki.bo3modtools.com" # the base hostname & protocol for your site
 
 # Social (First three Required)
 repo: "https://github.com/Blakintosh/community-wiki"
