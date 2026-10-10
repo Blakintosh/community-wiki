@@ -522,6 +522,7 @@ tr:hover td { background: var(--wash-hover); }
 }
 @media (max-width: 400px) {
   .brandbar__word { display: none; }
+  .brandbar__links { gap: 12px; }
 }
 
 /* ---------- Header — the bar sits on raise with a hairline bottom edge ---------- */
