@@ -55,7 +55,7 @@
   <meta name="twitter:description" content="{{ description | truncate: 160 | escape }}">
   <link rel="preload" href="{{ '/assets/fonts/public-sans-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   {% assign sheets = 'datum main prose palette manual' | split: ' ' %}
-  {% for sheet in sheets %}<link rel="stylesheet" href="{{ '/assets/css/' | relative_url }}{{ sheet }}.css">
+  {% for sheet in sheets %}<link rel="stylesheet" href="{{ '/assets/css/' | relative_url }}{{ sheet }}.css?v={{ site.time | date: '%s' }}">
   {% endfor %}
   {% include google-analytics.html %}
 </head>

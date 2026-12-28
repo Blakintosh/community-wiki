@@ -1,4 +1,6 @@
-<script defer src="{{ '/assets/js/main.js' | relative_url }}"></script>
-{% if content contains 'class="doc-prose"' %}<script defer src="{{ '/assets/js/reader.js' | relative_url }}"></script>{% endif %}
-{% if content contains 'data-lui-positioning-demo' %}<script defer src="{{ '/assets/js/lui-positioning.js' | relative_url }}"></script>{% endif %}
-<script defer src="{{ '/assets/js/search.js' | relative_url }}" data-index="{{ '/search-index.json' | relative_url }}" data-lunr="{{ '/assets/js/lunr.min.js' | relative_url }}" data-aliases="{{ site.data.manual.aliases | jsonify | escape }}"></script>
+{%- comment -%}The build time keeps a cached script or style from an older release off new pages.{%- endcomment -%}
+{%- assign version = site.time | date: '%s' -%}
+<script defer src="{{ '/assets/js/main.js' | relative_url }}?v={{ version }}"></script>
+{% if content contains 'class="doc-prose"' %}<script defer src="{{ '/assets/js/reader.js' | relative_url }}?v={{ version }}"></script>{% endif %}
+{% if content contains 'data-lui-positioning-demo' %}<script defer src="{{ '/assets/js/lui-positioning.js' | relative_url }}?v={{ version }}"></script>{% endif %}
+<script defer src="{{ '/assets/js/search.js' | relative_url }}?v={{ version }}" data-index="{{ '/search-index.json' | relative_url }}?v={{ version }}" data-lunr="{{ '/assets/js/lunr.min.js' | relative_url }}" data-aliases="{{ site.data.manual.aliases | jsonify | escape }}"></script>
