@@ -72,17 +72,15 @@ body { --gutter:clamp(24px,5.8vw,80px); }
 .truss { width:28px; height:28px; }
 /* Datum's BrandMarkWire: the silhouette stays put while a triangle mesh draws in. */
 .wire path { transition:opacity 150ms ease,stroke-dashoffset 150ms ease; }
-.wire :is(.outline,.facets,.edge) { opacity:0; }
-.wire .outline { stroke-width:2.6; }
-.wire .edge { stroke-width:.95; stroke-dasharray:1; stroke-dashoffset:1; }
+/* --drawn is 0 for the solid mark and 1 for the mesh. */
+.wire .solid { opacity:calc(1 - var(--drawn,0) * .92); }
+.wire .outline { opacity:var(--drawn,0); stroke-width:2.6; }
+.wire .facets { opacity:calc(var(--drawn,0) * .2); }
+.wire .edge { opacity:calc(var(--drawn,0) * .85); stroke-width:.95; stroke-dasharray:1; stroke-dashoffset:calc(1 - var(--drawn,0)); transition-delay:calc(var(--drawn,0) * var(--step) * 12ms); }
 @media (hover:hover) {
-  :is(.brand,.product):is(:hover,:focus-visible) {
-    .solid { opacity:.08; }
-    .outline { opacity:1; }
-    .facets { opacity:.2; }
-    .edge { opacity:.85; stroke-dashoffset:0; transition-delay:calc(var(--step) * 12ms); }
-  }
+  :is(.brand,.product,.family-toggle):is(:hover,:focus-visible) { --drawn:1; }
 }
+.site-header:has(+ #family-menu:popover-open) .family-toggle { --drawn:1; }
 .brand { gap:12px; letter-spacing:0; }
 .header-links,.family { color:var(--secondary); }
 .home .layout { width:100%; }
@@ -483,12 +481,13 @@ main .search-view form button { color:var(--on-accent); background:var(--accent)
 }
 
 /* Header: the parent's M is quiet, the wiki's lockup is the only one in colour. */
-.lockup { display:flex; align-items:center; margin-right:32px; }
-.lockup .brand { min-width:0; color:var(--subtle); }
-.lockup .truss { width:26px; height:26px; color:inherit; transition:color 150ms ease; }
-.lockup .brand:is(:hover,:focus-visible) { color:var(--mark); }
-.family-toggle { min-width:0; width:1.5rem; padding:0; border:0; background:none; color:var(--subtle); }
-.family-toggle:hover,.site-header:has(+ #family-menu:popover-open) .family-toggle { color:var(--fg); background:none; }
+.lockup { anchor-name:--family-lockup; display:flex; align-items:center; margin-right:32px; }
+.lockup .truss { width:26px; height:26px; color:inherit; }
+/* The M and its arrow are one button. The mesh stays drawn while the menu is open. */
+.family-toggle { min-width:0; gap:6px; padding:0 6px 0 0; border:0; background:none; color:var(--subtle); }
+.family-toggle:is(:hover,:focus-visible),.site-header:has(+ #family-menu:popover-open) .family-toggle { background:none; color:var(--mark); }
+.family-toggle .arrow { transition:rotate 180ms cubic-bezier(.2,.72,.28,1); }
+.site-header:has(+ #family-menu:popover-open) .arrow { rotate:180deg; }
 .lockup > i { width:1px; height:22px; margin:0 16px 0 10px; background:var(--border-strong); transform:skewX(-18deg); }
 .product { display:flex; align-items:center; gap:11px; min-height:var(--target); color:var(--fg); font:700 1.5rem/1 var(--font-display); font-size-adjust:none; letter-spacing:.035em; text-transform:uppercase; }
 .product:hover { text-decoration:none; }
@@ -504,20 +503,22 @@ main .search-view form button { color:var(--on-accent); background:var(--accent)
 @media (width >= 56rem) { .js .reader .site-header:not(.stuck) .header-search { background:var(--paper); } }
 .js .band { margin-top:calc(-1 * var(--header-h)); padding-top:var(--header-h); }
 #family-menu {
-  position:fixed; inset:calc(var(--header-h) - 6px) auto auto max(var(--gutter),(100% - var(--frame)) / 2);
+  position:fixed; inset:3.5rem auto auto max(var(--gutter),(100% - var(--frame)) / 2);
+  position-anchor:--family-lockup; inset:calc(anchor(bottom,3.125rem) + 6px) auto auto anchor(left,max(var(--gutter),(100% - var(--frame)) / 2));
   width:min(38rem,100% - 2 * var(--gutter)); margin:0; padding:0; border:1px solid var(--border-strong);
   background:var(--overlay); color:var(--fg); box-shadow:var(--shadow-pop);
   /* The columns stay put while it closes, so it never changes size on the way out. */
   grid-template-columns:repeat(2,minmax(0,1fr));
-  /* It grows out of the corner by the arrow: a soft landing in, a quicker exit. */
-  transform-origin:0 0; opacity:0; scale:.97; translate:0 -4px;
-  transition:opacity 130ms ease-in,scale 150ms cubic-bezier(.4,0,.8,.4),translate 150ms cubic-bezier(.4,0,.8,.4),display 150ms allow-discrete,overlay 150ms allow-discrete;
+  /* As on Assetplace: it drops from under the M and its rows land just behind it. */
+  opacity:0; translate:0 -4px;
+  transition:opacity 120ms ease-out,translate 120ms ease-out,display 120ms allow-discrete,overlay 120ms allow-discrete;
 }
-#family-menu:popover-open {
-  display:grid; opacity:1; scale:1; translate:0 0;
-  transition:opacity 180ms ease-out,scale 320ms cubic-bezier(.16,1,.3,1),translate 320ms cubic-bezier(.16,1,.3,1),display 320ms allow-discrete,overlay 320ms allow-discrete;
+#family-menu:popover-open { display:grid; opacity:1; translate:0 0; transition-duration:160ms; transition-timing-function:cubic-bezier(.2,.72,.28,1); }
+#family-menu a > * { transition:opacity 120ms cubic-bezier(.2,.72,.28,1) calc(var(--i,0) * 20ms),translate 120ms cubic-bezier(.2,.72,.28,1) calc(var(--i,0) * 20ms),color 150ms ease; }
+@starting-style {
+  #family-menu:popover-open { opacity:0; translate:0 -8px; }
+  #family-menu:popover-open a > * { opacity:0; translate:0 -6px; }
 }
-@starting-style { #family-menu:popover-open { opacity:0; scale:.93; translate:0 -8px; } }
 #family-menu a { display:flex; align-items:center; gap:14px; width:auto; padding:14px 18px; color:var(--fg); text-transform:none; letter-spacing:0; white-space:normal; }
 #family-menu a:is(:hover,:focus-visible) { background:var(--hover); text-decoration:none; }
 #family-menu a:not(.brand) { border-top:var(--edge); }
@@ -526,7 +527,7 @@ main .search-view form button { color:var(--on-accent); background:var(--accent)
 #family-menu .brand b { font:700 1.0625rem/1.25 var(--font-display); font-size-adjust:none; letter-spacing:.025em; text-transform:uppercase; }
 #family-menu svg { flex:none; color:var(--muted); }
 #family-menu .truss { width:24px; height:24px; color:var(--mark); }
-#family-menu [aria-current] svg { color:var(--mark); }
+#family-menu a:is(:hover,:focus-visible,[aria-current]) svg { color:var(--mark); }
 #family-menu b { display:block; font-size:var(--ui); line-height:1.25rem; font-weight:600; }
 #family-menu small { display:block; margin-top:2px; font:400 var(--control)/1.125rem var(--font-sans); font-size-adjust:var(--x-text); color:var(--muted); }
 @media (width < 56rem) { .lockup { margin-right:0; } }
@@ -538,11 +539,7 @@ main .search-view form button { color:var(--on-accent); background:var(--accent)
   #family-menu { grid-template-columns:minmax(0,1fr); }
   #family-menu a:nth-child(odd) { border-left:0; }
 }
-/* A finger gets one target: the arrow's button covers the M, whose link leads the menu. */
-@media (pointer:coarse) and (width >= 24rem) {
-  .family-toggle { width:3.25rem; margin-left:-1.75rem; padding-left:1.75rem; }
-}
-@media (width < 24rem) { .family-toggle { display:none; } .lockup > i { margin-left:11px; } }
+@media (width < 24rem) { .family-toggle { padding-right:2px; } .family-toggle .arrow { display:none; } }
 
 /* Learning: what a guide needs, the paths, done guides and the glossary. */
 .brief { margin:0 0 36px; border-block:1px solid var(--hair); font-size:var(--ui); line-height:1.4rem; }

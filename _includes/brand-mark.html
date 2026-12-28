@@ -1,5 +1,5 @@
-{%- comment -%}Datum's BrandMarkWire: the M becomes a triangle mesh while its .brand link is
-   hovered or focused. Each copy on a page needs its own id.{%- endcomment -%}
+{%- comment -%}Datum's BrandMarkWire: the M becomes a triangle mesh while its .brand link or
+   the header's menu button is hovered or focused, and while that menu is open. Each copy on a page needs its own id.{%- endcomment -%}
 {%- assign mesh = 'M0 8 8 12|M8 12 0 19|M0 19 8 24|M8 2V12|M8 12 16 8|M16 8 12 15|M12 15H20|M12 15 20 22.5|M20 22.5 12 24|M16 8 20 15|M16 8 24 12|M24 2V12|M24 12 32 8|M24 12 32 19|M32 19 24 24' | split: '|' -%}
 <svg class="truss wire" viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">
   <clipPath id="{{ include.id }}-truss"><path clip-rule="evenodd" d="M0 8 8 2 16 8 24 2 32 8V30L24 24V12L20 15V30L12 24V15L8 12V24L0 30Z"/></clipPath>

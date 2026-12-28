@@ -48,6 +48,10 @@
   window.addEventListener('resize', settle);
   settle();
 
+  // The family menu closes behind a link, including one to this page.
+  const family = document.querySelector('#family-menu');
+  family.addEventListener('click', event => { if (event.target.closest('a')) family.hidePopover?.(); });
+
   const sidebar = document.querySelector('#sidebar');
   const sections = document.querySelector('#sections');
   const drawer = document.querySelector('#drawer');

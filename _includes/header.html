@@ -1,8 +1,7 @@
 <header class="site-header">
   <div class="frame masthead">
     <div class="lockup">
-      <a class="brand" href="{{ site.data.brand.url }}" aria-label="{{ site.data.brand.name }} home" title="{{ site.data.brand.name }}">{% include brand-mark.html id="header" %}</a>
-      <button class="family-toggle" popovertarget="family-menu" aria-label="{{ site.data.brand.name }} sites"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button>
+      <button class="family-toggle" type="button" popovertarget="family-menu" aria-label="{{ site.data.brand.name }} sites" title="{{ site.data.brand.name }} sites">{% include brand-mark.html id="header" %}<svg class="arrow" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button>
       <i aria-hidden="true"></i>
       <a class="product" href="{{ '/' | relative_url }}" aria-label="Wiki home">{% include wiki-mark.html %}Wiki</a>
     </div>
@@ -25,7 +24,8 @@
 </header>
 <nav id="family-menu" popover aria-label="{{ site.data.brand.name }} sites">
   <a class="brand" href="{{ site.data.brand.url }}">{% include brand-mark.html id="menu" %}<span><b>{{ site.data.brand.name }}</b><small>{{ site.data.brand.summary }}</small></span></a>
-  {%- for link in site.data.brand.links %}{% unless link.mark %}{% continue %}{% endunless %}
-  <a href="{% if link.current %}{{ link.url | relative_url }}{% else %}{{ link.url | escape }}{% endif %}"{% if link.current %} aria-current="true"{% endif %}><svg viewBox="0 0 32 32" width="24" height="24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="{{ link.mark }}"/></svg><span><b>{{ link.title | replace: 'Library', 'Script library' }}</b><small>{% if link.current %}You’re here{% else %}{{ link.summary }}{% endif %}</small></span></a>
+  {%- assign row = 0 %}
+  {%- for link in site.data.brand.links %}{% unless link.mark %}{% continue %}{% endunless %}{% assign row = row | plus: 1 %}
+  <a style="--i:{{ row }}" href="{% if link.current %}{{ link.url | relative_url }}{% else %}{{ link.url | escape }}{% endif %}"{% if link.current %} aria-current="true"{% endif %}><svg viewBox="0 0 32 32" width="24" height="24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="{{ link.mark }}"/></svg><span><b>{{ link.title | replace: 'Library', 'Script library' }}</b><small>{% if link.current %}You’re here{% else %}{{ link.summary }}{% endif %}</small></span></a>
   {%- endfor %}
 </nav>
