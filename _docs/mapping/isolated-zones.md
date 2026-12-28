@@ -14,7 +14,7 @@ discord:
     - blackops3
     - mapping
 level: intermediate
-outcome: "Stop zombies spawning in an area until a player is inside it."
+outcome: "Keep zombies out of an area until a player goes in."
 tools: ["Text editor"]
 before:
   - title: "Splitting large zones"

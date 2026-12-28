@@ -22,7 +22,7 @@ discord:
     - mapping
     - decals
 level: beginner
-outcome: "Blend models into their surroundings with a decal you paint by hand."
+outcome: "Paint decals by hand to blend a model into the ground."
 tools: ["Radiant"]
 before:
   - title: "Radiant"

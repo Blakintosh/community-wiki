@@ -14,7 +14,7 @@ discord:
     - blackops3
     - lui
 level: intermediate
-outcome: "Work out where a widget will land from its anchors and offsets."
+outcome: "Put a widget where you want it with anchors and offsets."
 tools: ["Text editor"]
 before:
   - title: "Creating and adding custom HUD widgets"

@@ -13,7 +13,7 @@ discord:
     - blackops3
     - lui
 level: intermediate
-outcome: "Have the tools and base HUD file ready to edit."
+outcome: "Get the tools and the base HUD file you’ll edit."
 tools: ["L3akMod"]
 before:
   - title: "Basic scripting knowledge"

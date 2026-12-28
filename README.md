@@ -18,7 +18,7 @@ Next you can view existing documents in the `_docs` folder for an idea of how to
 
 Next you'll need to edit the `toc.yml` file and add your document to it so it shows up in the sidebar. 
 
-A few extra lines of front matter help people learn from a guide. All of them are optional:
+You can add a few extra lines to the front matter of a guide. They're all optional:
 
 | Field | What it does |
 | --- | --- |

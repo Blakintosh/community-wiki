@@ -18,7 +18,7 @@ discord:
     - audio
     - localization
 level: intermediate
-outcome: "Ship different audio for each language the game supports."
+outcome: "Use different audio for each language."
 tools: ["File manager"]
 before:
   - title: "Working sound aliases"

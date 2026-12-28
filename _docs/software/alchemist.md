@@ -19,7 +19,7 @@ discord:
     - animation
     - weapons
 level: advanced
-outcome: "Decide whether Alchemist suits the port you are working on."
+outcome: "What Alchemist does, and whether your port needs it."
 tools: ["Alchemist"]
 before:
   - title: "Experience porting weapons or animations"

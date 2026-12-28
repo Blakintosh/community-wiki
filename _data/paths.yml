@@ -7,8 +7,8 @@
 # line is offered on the home page, which has room for three.
 - id: first-steps
   title: Find your way around
-  start: Meet APE and Radiant, then try a first job in the editor.
-  description: Start here if the Mod Tools are new to you. Meet the two programs every other guide relies on, then try a first job in Radiant.
+  start: Get to know APE and Radiant.
+  description: Never opened the mod tools before? Start here and get to know APE and Radiant.
   steps:
     - docs/launcher/ape
     - docs/launcher/radiant
@@ -16,15 +16,15 @@
 
 - id: zones
   title: Control where zombies spawn
-  start: Shape your map so spawns and respawns stay near the players.
-  description: Shape a Zombies map with zones, so spawns and respawns stay close to the players.
+  start: Keep zombies and respawns close to the players.
+  description: Use zones to keep zombies and respawns close to the players, and out of places they shouldn’t be.
   steps:
     - docs/mapping/split-zones
     - docs/mapping/isolated-zones
 
 - id: models
   title: Bring in outside models
-  description: Convert models from Fab or Sketchfab into assets you can place in your map.
+  description: Found a model on Fab or Sketchfab? Here’s how to get it into your map.
   steps:
     - docs/software/fab2cod
     - docs/software/fab2cod/fab2cod-usage
@@ -32,7 +32,7 @@
 
 - id: sound
   title: Give your map its own sound
-  description: Set the mood room by room, add music that scripts can trigger, then localize it.
+  description: Give each room its own ambience, trigger music from script, then add other languages.
   steps:
     - docs/sounds/ambient-rooms
     - docs/sounds/music-states
@@ -40,8 +40,8 @@
 
 - id: hud
   title: Build a custom HUD
-  start: Load your own HUD file, add a widget and place it on screen.
-  description: Load your own HUD file, add a widget to it, and put that widget exactly where you want it.
+  start: Load your own HUD, then add a widget to it.
+  description: Load your own HUD file, add a widget, and learn how positioning works.
   steps:
     - docs/lui/1-getting-started-with-ui-development
     - docs/lui/2-setting-up-lua-files-in-your-map
@@ -50,7 +50,7 @@
 
 - id: weapons
   title: Take a weapon port further
-  description: For people who already have a port working. Bake its animations, then give it working attachments.
+  description: For when you already have a port in game. Bake its animations, then add attachments.
   steps:
     - docs/software/alchemist
     - docs/software/alchemist/alchemist-download

@@ -18,7 +18,7 @@
 - id: csc
   term: CSC
   full: Client script
-  text: Script that runs on each player's own game. It handles things only that player sees or hears, including loading custom HUD files.
+  text: Script that runs on each player's own game, for things only they see or hear. It also loads custom HUD files.
 - id: gdt
   term: GDT
   full: Asset settings file
@@ -31,7 +31,7 @@
 - id: ik
   term: IK
   full: Inverse kinematics
-  text: Posing an arm by saying where the hand should end up, and letting the software work out the joints in between.
+  text: You say where the hand goes, and the software works out how the arm bends to get there.
 - id: kvp
   term: KVP
   full: Key/value pair
@@ -43,7 +43,7 @@
   guide: docs/lui/1-getting-started-with-ui-development
 - id: linker
   term: Linker
-  text: The Mod Tools program that packs everything named in your zone file into the files the game loads. When a build fails, its log is usually the first place to look.
+  text: The program that packs everything in your zone file into files the game can load. If a build fails, check its log first.
 - id: lod
   term: LOD
   full: Level of detail
@@ -58,17 +58,17 @@
   text: The asset that tells the game how a surface looks. It combines textures with settings such as shine and transparency.
 - id: notify
   term: Notify
-  text: A named signal sent in script. Other code can wait for it, then react, for example when a destructible breaks.
+  text: A named signal in script. One bit of code sends it and another waits for it, like when a destructible breaks.
 - id: prefab
   term: Prefab
-  text: A saved group of map objects in its own .map file, which you can place again and again.
+  text: A group of map objects saved as its own .map file, so you can place it as many times as you like.
   guide: docs/launcher/radiant
 - id: snd-convert
   term: snd_convert
   text: The Mod Tools program that compiles your sounds. It can fail for no clear reason, so try again before changing anything.
 - id: struct
   term: Struct
-  text: A point placed in Radiant that script can look up by name. Players never see it, so it is handy for marking positions such as respawn points.
+  text: A point you place in Radiant that script can look up by name. Players can't see it. Respawn points are structs.
 - id: szc
   term: SZC
   full: Sound zone config
@@ -78,7 +78,7 @@
   text: The hands and weapon you see in first person.
 - id: widget
   term: Widget
-  text: A reusable piece of interface built from elements such as text and images, for example an ammo counter.
+  text: A piece of the HUD you can reuse, such as an ammo counter.
   guide: docs/lui/3-creating-and-adding-custom-hud-widgets
 - id: xanim
   term: XAnim

@@ -3,7 +3,7 @@
 {% if page.status == 'unfinished' %}
 <div class="alert alert-warning unfinished" role="note">
   <div class="alert-heading">This guide isn’t finished</div>
-  Some steps are missing, so you can’t follow it from start to end yet. If you know how this works, you can <a href="{{ site.repo }}/edit/{{ site.github_branch | default: 'main' }}/{{ page.path | uri_escape }}">help finish it</a>.
+  There are steps missing, so you won’t get all the way through yet. If you know how it’s done, <a href="{{ site.repo }}/edit/{{ site.github_branch | default: 'main' }}/{{ page.path | uri_escape }}">help us finish it</a>.
 </div>
 {% endif %}
 {% if page.before or page.tools or page.terms %}

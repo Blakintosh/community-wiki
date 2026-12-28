@@ -21,7 +21,7 @@ layout: default
     {% include blueprint.html %}
   </div>
   <nav class="frame starts" aria-labelledby="start-heading">
-    <p><b id="start-heading">Start here</b>New to the mod tools? Follow a short path.</p>
+    <p><b id="start-heading">Start here</b>New to the mod tools? Pick one of these.</p>
     <a id="resume" hidden><small>Pick up where you left off</small><b></b><span></span></a>
     {%- assign starts = site.data.paths | where_exp: 'course', 'course.start' %}
     {%- for course in starts %}
@@ -55,7 +55,7 @@ layout: default
     </div>
   </section>
   <section aria-labelledby="featured-heading">
-    <div class="strip"><h2 id="featured-heading">Featured field guides</h2></div>
+    <div class="strip"><h2 id="featured-heading">Worth a read</h2></div>
     <div class="trio features">
       {%- for feature in manual.features %}
       {%- capture feature_href -%}{% include guide-url.html key=feature.guide %}{%- endcapture -%}

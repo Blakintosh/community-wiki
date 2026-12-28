@@ -14,7 +14,7 @@ discord:
     - assets
     - converter
 level: beginner
-outcome: "Recognise the files Fab2Cod creates, and how it names them."
+outcome: "What the files Fab2Cod makes are, and how it names them."
 tools: ["Fab2Cod", "APE"]
 before:
   - title: "Using Fab2Cod"

@@ -7,7 +7,7 @@
     {%- if subject -%}{%- assign crumb = subject.name -%}{%- else -%}{%- assign crumb = 'All guides' -%}{%- endif -%}
     {% include breadcrumbs.html current=include.current label=crumb %}
     <h1>{% if subject %}{{ subject.name | escape }}{% else %}All guides{% endif %}</h1>
-    <p>{% if subject %}{{ subject.summary | escape }}{% else %}Explore the manual by topic or filter the list.{% endif %}</p>
+    <p>{% if subject %}{{ subject.summary | escape }}{% else %}Every guide on the wiki, by topic.{% endif %}</p>
   </header>
 <!--/intro-->
 <div class="landing" id="TableOfContents">

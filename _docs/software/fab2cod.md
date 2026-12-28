@@ -23,7 +23,7 @@ discord:
     - assets
     - converter
 level: beginner
-outcome: "Know what Fab2Cod converts, and where to download it."
+outcome: "What Fab2Cod converts, and where to get it."
 tools: ["Fab2Cod"]
 before:
   - title: "Asset Property Editor"

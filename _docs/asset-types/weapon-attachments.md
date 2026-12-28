@@ -23,7 +23,7 @@ discord:
     - weapons
     - attachments
 level: advanced
-outcome: "Give a ported weapon attachments that work without extra weapon files."
+outcome: "Add attachments without making a weapon file for each one."
 tools: ["Maya", "APE", "HydraX"]
 before:
   - title: "A weapon port that already works in game"

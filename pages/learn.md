@@ -5,13 +5,13 @@ permalink: /learn/
 show_title: false
 show_breadcrumbs: false
 flush: true
-description: Short routes through the guides, in the order to read them.
+description: Which guides to read, and in what order.
 ---
 
   <header class="page-head">
     {% include breadcrumbs.html current="learn" label="Learning paths" %}
     <h1>Learning paths</h1>
-    <p>Pick something to make and read its guides in order. New to the mod tools? Do the first path, then go wherever you like.</p>
+    <p>Pick what you want to make and work down the list. If you’re new to the mod tools, do the first one before the others.</p>
   </header>
 <!--/intro-->
 <div class="landing paths" id="TableOfContents">
@@ -29,5 +29,5 @@ description: Short routes through the guides, in the order to read them.
     </ol>
   </section>
   {%- endfor %}
-  <p class="path-note">Mark a guide as done at the foot of its page to tick it off here. Your progress stays in this browser.</p>
+  <p class="path-note">There’s a “Mark as done” button at the bottom of each guide. Your ticks are saved in this browser only.</p>
 </div>

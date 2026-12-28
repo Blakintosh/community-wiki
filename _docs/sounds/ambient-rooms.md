@@ -18,7 +18,7 @@ discord:
     - mapping
     - audio
 level: intermediate
-outcome: "Give each area of your map its own reverb and background sound."
+outcome: "Make each room sound different."
 tools: ["Radiant", "Text editor"]
 before:
   - title: "Radiant"

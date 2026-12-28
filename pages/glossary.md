@@ -2,7 +2,7 @@
 layout: page
 title: Glossary
 permalink: /glossary/
-description: Plain explanations of the words and file types you’ll meet in these guides.
+description: Words and file types that come up a lot in these guides.
 ---
 
 <dl class="glossary">

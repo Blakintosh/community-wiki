@@ -20,7 +20,7 @@ discord:
     - blackops3
     - assets
 level: beginner
-outcome: "Know what each Radiant view and panel is for."
+outcome: "Learn what each view and panel is for."
 tools: ["Radiant"]
 before:
   - title: "The Black Ops III Mod Tools, installed through Steam"

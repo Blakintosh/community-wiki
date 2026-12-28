@@ -17,7 +17,7 @@ discord:
     - animation
     - weapons
 level: advanced
-outcome: "Bake pose and gesture animations into a set you can use in your port."
+outcome: "Bake poses and gestures into animations your port can use."
 tools: ["Alchemist", "Saluki", "ModelMerger"]
 before:
   - title: "Download Alchemist"

@@ -14,7 +14,7 @@ discord:
     - blackops3
     - mapping
 level: intermediate
-outcome: "Split a large area into adjacent zones, and choose where players respawn."
+outcome: "Split a big area into zones, and set where players respawn."
 tools: ["Radiant", "Text editor"]
 before:
   - title: "Radiant"

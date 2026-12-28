@@ -19,7 +19,7 @@ discord:
     - audio
     - music
 level: intermediate
-outcome: "Play and prioritise your own music from script."
+outcome: "Play your own music from script, and choose what takes priority."
 tools: ["Text editor"]
 before:
   - title: "A Zombies map that already builds and runs"
