@@ -23,4 +23,11 @@ discord:
     - blackops3
     - scripting
     - destructibles
+level: advanced
+status: unfinished
+tools: ["Text editor"]
+before:
+  - title: "Destructibles"
+    url: docs/asset-types/destructibles
+terms: [notify, gsc]
 ---

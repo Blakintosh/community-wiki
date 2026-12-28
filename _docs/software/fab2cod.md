@@ -22,6 +22,13 @@ discord:
     - blackops3
     - assets
     - converter
+level: beginner
+outcome: "Know what Fab2Cod converts, and where to download it."
+tools: ["Fab2Cod"]
+before:
+  - title: "Asset Property Editor"
+    url: docs/launcher/ape
+terms: [xmodel, material]
 ---
 # Fab2Cod
 

@@ -1,0 +1,19 @@
+{%- comment -%}What a guide asks of its reader: before, tools and terms in its front
+   matter. The page heading already says what the guide is for.{%- endcomment -%}
+{% if page.status == 'unfinished' %}
+<div class="alert alert-warning unfinished" role="note">
+  <div class="alert-heading">This guide isn’t finished</div>
+  Some steps are missing, so you can’t follow it from start to end yet. If you know how this works, you can <a href="{{ site.repo }}/edit/{{ site.github_branch | default: 'main' }}/{{ page.path | uri_escape }}">help finish it</a>.
+</div>
+{% endif %}
+{% if page.before or page.tools or page.terms %}
+<dl class="brief">
+  {% if page.before %}<div><dt>Before you start</dt><dd><ul>
+    {% for item in page.before %}<li>{% if item.url %}Read <a href="{% include guide-url.html key=item.url %}">{{ item.title | escape }}</a>{% else %}{{ item.title | escape }}{% endif %}</li>{% endfor %}
+  </ul></dd></div>{% endif %}
+  {% if page.tools %}<div><dt>You’ll use</dt><dd>{{ page.tools | join: ', ' | escape }}</dd></div>{% endif %}
+  {% if page.terms %}<div><dt>Terms to know</dt><dd class="terms">
+    {% for id in page.terms %}{% assign entry = site.data.glossary | where: 'id', id | first %}{% if entry %}<a href="{{ '/glossary/' | relative_url }}#{{ entry.id }}" title="{{ entry.text | escape }}">{{ entry.term | escape }}</a>{% endif %}{% endfor %}
+  </dd></div>{% endif %}
+</dl>
+{% endif %}

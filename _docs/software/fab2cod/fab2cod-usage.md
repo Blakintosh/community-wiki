@@ -13,6 +13,12 @@ discord:
     - blackops3
     - assets
     - converter
+level: beginner
+outcome: "Convert a downloaded model with the right options."
+tools: ["Fab2Cod"]
+before:
+  - title: "A USDZ model from Fab or Sketchfab"
+terms: [xmodel, gdt]
 ---
 ## Introduction
 Fab2Cod allows you to quickly convert USDZ files to `xmodel_bin` files along with textures. All assets from a model, including mesh, materials, and textures, will be setup in a gdt file in the same directory.

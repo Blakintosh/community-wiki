@@ -17,6 +17,13 @@ discord:
     - blackops3
     - audio
     - localization
+level: intermediate
+outcome: "Ship different audio for each language the game supports."
+tools: ["File manager"]
+before:
+  - title: "Working sound aliases"
+  - title: "Audio for each language, or English to fall back on"
+terms: [alias, snd-convert]
 ---
 
 # Localized Audio

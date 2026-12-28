@@ -27,6 +27,13 @@ discord:
     - blackops3
     - mapping
     - destructibles
+level: intermediate
+outcome: "Understand how pieces, states and bones make an object break apart."
+tools: ["APE"]
+before:
+  - title: "Asset Property Editor"
+    url: docs/launcher/ape
+terms: [xmodel, alias, notify]
 ---
 
 # Destructibles

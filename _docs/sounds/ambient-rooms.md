@@ -17,6 +17,14 @@ discord:
     - blackops3
     - mapping
     - audio
+level: intermediate
+outcome: "Give each area of your map its own reverb and background sound."
+tools: ["Radiant", "Text editor"]
+before:
+  - title: "Radiant"
+    url: docs/launcher/radiant
+  - title: "A Zombies map that already builds and runs"
+terms: [alias, kvp, szc, snd-convert]
 ---
 
 # Ambient Rooms

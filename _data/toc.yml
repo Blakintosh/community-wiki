@@ -87,6 +87,10 @@
 
 - title: General
   links:
+    - title: Learning paths
+      url: learn
+    - title: Glossary
+      url: glossary
     - title: News
       url: news
     - title: Tags

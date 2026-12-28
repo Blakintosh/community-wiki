@@ -13,6 +13,14 @@ discord:
   tags:
     - blackops3
     - mapping
+level: intermediate
+outcome: "Stop zombies spawning in an area until a player is inside it."
+tools: ["Text editor"]
+before:
+  - title: "Splitting large zones"
+    url: docs/mapping/split-zones
+  - title: "A separate zone already set up in Radiant"
+terms: [zone, gsc]
 ---
 # Overview
 ---

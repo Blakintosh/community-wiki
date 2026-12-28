@@ -19,6 +19,12 @@ discord:
   tags:
     - blackops3
     - assets
+level: beginner
+outcome: "Know what each Radiant view and panel is for."
+tools: ["Radiant"]
+before:
+  - title: "The Black Ops III Mod Tools, installed through Steam"
+terms: [kvp, prefab]
 ---
 # Radiant
 

@@ -21,12 +21,11 @@ layout: default
     {% include blueprint.html %}
   </div>
   <nav class="frame starts" aria-labelledby="start-heading">
-    <p><b id="start-heading">Start here</b>New to the mod tools? Read these first.</p>
+    <p><b id="start-heading">Start here</b>New to the mod tools? Follow a short path.</p>
     <a id="resume" hidden><small>Pick up where you left off</small><b></b><span></span></a>
-    {%- for track in manual.tracks %}
-    {%- capture track_href -%}{% include guide-url.html key=track.guide %}{%- endcapture -%}
-    {%- assign track_doc = site.docs | where: 'url', track_href | first %}
-    <a href="{{ track_href }}">{% include engraving.html index=forloop.index0 %}<span><b>{{ track_doc.title | escape }}</b><small>{{ track.outcome | escape }}</small></span></a>
+    {%- assign starts = site.data.paths | where_exp: 'course', 'course.start' %}
+    {%- for course in starts %}
+    <a href="{{ '/learn/' | relative_url }}#{{ course.id }}">{% include engraving.html index=forloop.index0 %}<span><b>{{ course.title | escape }}</b><small>{{ course.start | escape }}</small></span></a>
     {%- endfor %}
   </nav>
 </div>

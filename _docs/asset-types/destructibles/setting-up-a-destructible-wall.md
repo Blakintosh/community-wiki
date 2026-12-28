@@ -23,6 +23,14 @@ discord:
     - blackops3
     - mapping
     - destructibles
+level: advanced
+status: unfinished
+tools: ["Maya or Blender", "APE"]
+before:
+  - title: "Destructibles"
+    url: docs/asset-types/destructibles
+  - title: "Some experience binding joints in Maya or Blender"
+terms: [xmodel, lod]
 ---
 
 # Setting up a Destructible Wall

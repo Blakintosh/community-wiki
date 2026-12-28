@@ -1,7 +1,8 @@
 {%- comment -%}A directory row for one guide key. The filter text is the title,
-   summary, topic and tags, matched word by word in main.js.{%- endcomment -%}
+   summary, topic, tags and level, matched word by word in main.js.{%- endcomment -%}
 {%- capture row_href -%}{% include guide-url.html key=include.key %}{%- endcapture -%}
 {%- assign row_doc = site.docs | where: 'url', row_href | first -%}
 {%- capture row_summary -%}{% include guide-summary.html key=include.key doc=row_doc %}{%- endcapture -%}
-{%- capture row_filter -%}{{ row_doc.title }} {{ row_summary }} {{ include.topic.name }} {{ row_doc.tags | join: ' ' }}{%- endcapture -%}
-<a class="entry" href="{{ row_href }}" data-key="{{ include.key }}" data-filter="{{ row_filter | strip_newlines | downcase | escape }}"><b>{{ row_doc.title | escape }}</b><span>{{ row_summary | escape }}</span><small>{% include read-minutes.html body=row_doc.content %} min</small></a>
+{%- capture row_level -%}{% include guide-level.html doc=row_doc %}{%- endcapture -%}
+{%- capture row_filter -%}{{ row_doc.title }} {{ row_summary }} {{ include.topic.name }} {{ row_doc.tags | join: ' ' }} {{ row_level }}{%- endcapture -%}
+<a class="entry" href="{{ row_href }}" data-key="{{ include.key }}" data-filter="{{ row_filter | strip_newlines | downcase | escape }}"><b>{{ row_doc.title | escape }}</b><span>{{ row_summary | escape }}</span><small>{% if row_level != empty %}{{ row_level }} · {% endif %}{% include read-minutes.html body=row_doc.content %} min</small></a>

@@ -1,12 +1,25 @@
-{% capture ordered %}{% include guide-order.html %}{% endcapture %}
-{% assign guides = ordered | split: '|' %}
+{%- comment -%}The foot of a guide. One in a learning path (_data/paths.yml) leads on to
+   that path's next step. The rest follow the sidebar.{%- endcomment -%}
+{% assign route = nil %}
+{% for candidate in site.data.paths %}{% if candidate.steps contains include.current %}{% assign route = candidate %}{% endif %}{% endfor %}
+{% if route %}
+  {% assign guides = route.steps %}
+{% else %}
+  {% capture ordered %}{% include guide-order.html %}{% endcapture %}
+  {% assign guides = ordered | split: '|' %}
+{% endif %}
 {% for guide in guides %}
   {% if guide == include.current %}
     {% assign before = forloop.index0 | minus: 1 %}
     {% assign after = forloop.index %}
-    <nav class="adjacent" aria-label="Adjacent guides">
+    <div class="finish">
+      {% if route %}<p>Step {{ forloop.index }} of {{ forloop.length }} in <a href="{{ '/learn/' | relative_url }}#{{ route.id }}">{{ route.title | escape }}</a></p>{% endif %}
+      <button id="mark-done" type="button" data-guide="{% include guide-url.html key=guide %}" aria-label="Mark as done" aria-pressed="false" hidden>{% include glyph.html d='M4 12.5l5 5L20 6.5' px=15 %}<span>Mark as done</span></button>
+    </div>
+    <nav class="adjacent" aria-label="{% if route %}Learning path{% else %}Adjacent guides{% endif %}">
       {% unless forloop.first %}{% assign neighbor = guides[before] %}{% include adjacent.html key=neighbor rel="prev" label="Previous" %}{% endunless %}
-      {% unless forloop.last %}{% assign neighbor = guides[after] %}{% include adjacent.html key=neighbor rel="next" label="Next" %}{% endunless %}
+      {% unless forloop.last %}{% assign neighbor = guides[after] %}{% include adjacent.html key=neighbor rel="next" label="Next" %}
+      {% else %}{% if route %}<a rel="next" href="{{ '/learn/' | relative_url }}"><span>End of path →</span>Choose another path</a>{% endif %}{% endunless %}
     </nav>
     {% break %}
   {% endif %}

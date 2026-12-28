@@ -239,6 +239,57 @@
     }
   }
 
+  // Guides marked as done, kept in this browser. The guide list and the learning
+  // paths tick them off. Without storage the button stays hidden.
+  const doneKey = 'bmt-wiki-done';
+  const mark = document.querySelector('#mark-done');
+  const readDone = () => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(doneKey));
+      return Array.isArray(saved) ? saved : [];
+    } catch { return []; }
+  };
+  function showDone() {
+    const done = readDone();
+    for (const link of document.querySelectorAll('#sidebar .tree-row a, .path .entry')) {
+      const on = done.includes(link.pathname);
+      link.classList.toggle('done', on);
+      const note = link.querySelector('.done-note');
+      if (on && !note) {
+        const text = document.createElement('em');
+        text.className = 'done-note sr-only';
+        text.textContent = ' (done)';
+        link.append(text);
+      } else if (!on) note?.remove();
+    }
+    for (const path of document.querySelectorAll('.path')) {
+      const count = path.querySelectorAll('.entry.done').length;
+      const label = path.querySelector('[data-total]');
+      label.textContent = count ? count + ' of ' + label.dataset.total + ' done' : label.dataset.total + ' guides';
+    }
+    if (mark) {
+      const on = done.includes(mark.dataset.guide);
+      mark.setAttribute('aria-pressed', String(on));
+      mark.querySelector('span').textContent = on ? 'Done' : 'Mark as done';
+    }
+  }
+  showDone();
+  window.addEventListener('storage', event => { if (event.key === doneKey || event.key === null) showDone(); });
+  window.addEventListener('pageshow', event => { if (event.persisted) showDone(); });
+  if (mark) {
+    try {
+      localStorage.setItem(doneKey, JSON.stringify(readDone()));
+      mark.hidden = false;
+    } catch {}
+    mark.addEventListener('click', () => {
+      const guide = mark.dataset.guide;
+      const done = readDone();
+      const next = done.includes(guide) ? done.filter(item => item !== guide) : [...done, guide];
+      try { localStorage.setItem(doneKey, JSON.stringify(next)); } catch {}
+      showDone();
+    });
+  }
+
   const feedback = document.querySelector('.feedback');
   if (feedback) {
     feedback.querySelector('[role="group"]').hidden = false;

@@ -16,6 +16,14 @@ discord:
     - alchemist
     - animation
     - weapons
+level: advanced
+outcome: "Bake pose and gesture animations into a set you can use in your port."
+tools: ["Alchemist", "Saluki", "ModelMerger"]
+before:
+  - title: "Download Alchemist"
+    url: docs/software/alchemist/alchemist-download
+  - title: "The game you are porting the weapon from"
+terms: [viewmodel, ik, xanim]
 ---
 
 # Alchemist User Guide

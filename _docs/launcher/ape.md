@@ -19,6 +19,12 @@ discord:
   tags:
     - blackops3
     - assets
+level: beginner
+outcome: "Find and edit assets without damaging the stock ones."
+tools: ["APE"]
+before:
+  - title: "The Black Ops III Mod Tools, installed through Steam"
+terms: [gdt, xmodel, material]
 ---
 
 # Asset Property Editor

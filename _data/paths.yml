@@ -1,0 +1,59 @@
+# Learning paths: an ordered route through guides that already exist. They fill
+# /learn/ and the home page's "Start here" strip, and set Previous / Next at the
+# foot of their guides in place of the sidebar order.
+#
+# A guide belongs to at most one path. Steps are guide keys, as in toc.yml.
+# Titles, levels and outcomes come from the guide itself. A path with a start
+# line is offered on the home page, which has room for three.
+- id: first-steps
+  title: Find your way around
+  start: Meet APE and Radiant, then try a first job in the editor.
+  description: Start here if the Mod Tools are new to you. Meet the two programs every other guide relies on, then try a first job in Radiant.
+  steps:
+    - docs/launcher/ape
+    - docs/launcher/radiant
+    - docs/mapping/painting-volume-decals
+
+- id: zones
+  title: Control where zombies spawn
+  start: Shape your map so spawns and respawns stay near the players.
+  description: Shape a Zombies map with zones, so spawns and respawns stay close to the players.
+  steps:
+    - docs/mapping/split-zones
+    - docs/mapping/isolated-zones
+
+- id: models
+  title: Bring in outside models
+  description: Convert models from Fab or Sketchfab into assets you can place in your map.
+  steps:
+    - docs/software/fab2cod
+    - docs/software/fab2cod/fab2cod-usage
+    - docs/software/fab2cod/fab2cod-outputs
+
+- id: sound
+  title: Give your map its own sound
+  description: Set the mood room by room, add music that scripts can trigger, then localize it.
+  steps:
+    - docs/sounds/ambient-rooms
+    - docs/sounds/music-states
+    - docs/sounds/localized-sounds
+
+- id: hud
+  title: Build a custom HUD
+  start: Load your own HUD file, add a widget and place it on screen.
+  description: Load your own HUD file, add a widget to it, and put that widget exactly where you want it.
+  steps:
+    - docs/lui/1-getting-started-with-ui-development
+    - docs/lui/2-setting-up-lua-files-in-your-map
+    - docs/lui/3-creating-and-adding-custom-hud-widgets
+    - docs/lui/positioning
+
+- id: weapons
+  title: Take a weapon port further
+  description: For people who already have a port working. Bake its animations, then give it working attachments.
+  steps:
+    - docs/software/alchemist
+    - docs/software/alchemist/alchemist-download
+    - docs/software/alchemist/alchemist-usage
+    - docs/software/alchemist/alchemist-buttons-and-shortcuts
+    - docs/asset-types/weapon-attachments

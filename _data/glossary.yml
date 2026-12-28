@@ -1,0 +1,96 @@
+# Glossary: shown on /glossary/. A guide lists the ids it relies on under
+# `terms:` in its front matter, and they appear at the top of that guide.
+# Keep this alphabetical by term. `guide` is optional.
+- id: alias
+  term: Alias
+  full: Sound alias
+  text: A named entry in a CSV file that tells the game which sound to play and how to play it. Scripts and maps use the alias name, never the sound file itself.
+- id: ape
+  term: APE
+  full: Asset Property Editor
+  text: The Mod Tools program for creating and editing assets such as models, materials and weapons.
+  guide: docs/launcher/ape
+- id: attachment-unique
+  term: Attachment unique
+  full: AU
+  text: An asset holding what one attachment changes on one particular weapon, such as its models, animations and hidden parts. A plain attachment asset holds the settings every weapon shares.
+  guide: docs/asset-types/weapon-attachments
+- id: csc
+  term: CSC
+  full: Client script
+  text: Script that runs on each player's own game. It handles things only that player sees or hears, including loading custom HUD files.
+- id: gdt
+  term: GDT
+  full: Asset settings file
+  text: The file APE saves asset properties into. Keep your work in your own GDT, so you never change the stock ones.
+  guide: docs/launcher/ape
+- id: gsc
+  term: GSC
+  full: Server script
+  text: Script that runs on the host and controls the rules of the game, such as zones, rounds and scoring.
+- id: ik
+  term: IK
+  full: Inverse kinematics
+  text: Posing an arm by saying where the hand should end up, and letting the software work out the joints in between.
+- id: kvp
+  term: KVP
+  full: Key/value pair
+  text: A named setting on something you place in Radiant, such as a targetname. You add and edit them in the Entity Info window.
+  guide: docs/launcher/radiant
+- id: l3akmod
+  term: L3akMod
+  text: A community add-on for the Mod Tools that lets you include your own Lua files. You need it for any custom HUD.
+  guide: docs/lui/1-getting-started-with-ui-development
+- id: linker
+  term: Linker
+  text: The Mod Tools program that packs everything named in your zone file into the files the game loads. When a build fails, its log is usually the first place to look.
+- id: lod
+  term: LOD
+  full: Level of detail
+  text: A simpler version of a model that the game swaps in at a distance to save performance.
+- id: lui
+  term: LUI
+  full: Lua user interface
+  text: The system behind the menus and HUD in Black Ops III, written in Lua.
+  guide: docs/lui/1-getting-started-with-ui-development
+- id: material
+  term: Material
+  text: The asset that tells the game how a surface looks. It combines textures with settings such as shine and transparency.
+- id: notify
+  term: Notify
+  text: A named signal sent in script. Other code can wait for it, then react, for example when a destructible breaks.
+- id: prefab
+  term: Prefab
+  text: A saved group of map objects in its own .map file, which you can place again and again.
+  guide: docs/launcher/radiant
+- id: snd-convert
+  term: snd_convert
+  text: The Mod Tools program that compiles your sounds. It can fail for no clear reason, so try again before changing anything.
+- id: struct
+  term: Struct
+  text: A point placed in Radiant that script can look up by name. Players never see it, so it is handy for marking positions such as respawn points.
+- id: szc
+  term: SZC
+  full: Sound zone config
+  text: The file listing the alias, ambient and music files your map uses. It is not related to gameplay zones.
+- id: viewmodel
+  term: Viewmodel
+  text: The hands and weapon you see in first person.
+- id: widget
+  term: Widget
+  text: A reusable piece of interface built from elements such as text and images, for example an ammo counter.
+  guide: docs/lui/3-creating-and-adding-custom-hud-widgets
+- id: xanim
+  term: XAnim
+  text: An animation asset, such as a weapon reload.
+- id: xmodel
+  term: XModel
+  text: A 3D model asset, including the materials it uses and its LODs.
+- id: zone
+  term: Zone
+  full: Gameplay zone
+  text: An area of a Zombies map that decides where zombies spawn and players respawn. Not the same thing as a zone file.
+  guide: docs/mapping/split-zones
+- id: zone-file
+  term: Zone file
+  text: The list of everything to pack into your map or mod. If something works in the tools but is missing in game, check that it is listed here.

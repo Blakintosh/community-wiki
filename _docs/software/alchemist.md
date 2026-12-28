@@ -18,6 +18,12 @@ discord:
     - alchemist
     - animation
     - weapons
+level: advanced
+outcome: "Decide whether Alchemist suits the port you are working on."
+tools: ["Alchemist"]
+before:
+  - title: "Experience porting weapons or animations"
+terms: [viewmodel, ik]
 ---
 
 # Alchemist

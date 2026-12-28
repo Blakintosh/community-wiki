@@ -12,6 +12,13 @@ discord:
   tags:
     - blackops3
     - lui
+level: intermediate
+outcome: "Create a widget, load it, and add it to your HUD."
+tools: ["L3akMod", "Text editor"]
+before:
+  - title: "Setting up Lua files in your map"
+    url: docs/lui/2-setting-up-lua-files-in-your-map
+terms: [widget, lui, zone-file]
 ---
 
 # Creating and adding custom HUD widgets

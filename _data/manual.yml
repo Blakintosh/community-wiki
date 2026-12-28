@@ -1,4 +1,4 @@
-# The manual's editorial layer: topic cards, home tracks, the pipeline
+# The manual's editorial layer: topic cards, the pipeline
 # blueprint, featured guides and short card summaries. Guide keys match
 # _data/toc.yml. Topics use the same order here and there.
 # Icons are 24 by 24 stroke paths. stage is the floor of the blueprint (see
@@ -51,18 +51,6 @@ synopsis:
   3-creating-and-adding-custom-hud-widgets: Build a HUD widget in Lua and add it to your map.
   1-getting-started-with-ui-development: Set up the tools and files for your first custom HUD.
   destructibles: Define damage states and configure how a destructible changes in game.
-
-# Home: the "Start here" strip. The same guides lead an empty search.
-tracks:
-  - title: Environment & Launcher
-    outcome: Open the Asset Property Editor and learn where asset settings live.
-    guide: docs/launcher/ape
-  - title: Mapping & Lighting in Radiant
-    outcome: Use the editor’s four viewports to plan a room and inspect it in 3D.
-    guide: docs/launcher/radiant
-  - title: Zones, Assets & Scripting
-    outcome: Load a Lua script and package your custom HUD with the map.
-    guide: docs/lui/2-setting-up-lua-files-in-your-map
 
 # Home: the four decks of the pipeline blueprint. Each opens /docs/?stage=N.
 stages:

@@ -13,6 +13,13 @@ discord:
     - blackops3
     - assets
     - converter
+level: beginner
+outcome: "Recognise the files Fab2Cod creates, and how it names them."
+tools: ["Fab2Cod", "APE"]
+before:
+  - title: "Using Fab2Cod"
+    url: docs/software/fab2cod/fab2cod-usage
+terms: [xmodel, material, lod]
 ---
 # Assets
 When you convert a model, it will place it will create its own folder inside the Fab directory in your Black Ops III root. If you try to convert the a model that is already in the directory, it will skip it. So make sure your models have unique names. 

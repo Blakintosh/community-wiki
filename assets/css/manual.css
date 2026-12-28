@@ -543,3 +543,50 @@ main .search-view form button { color:var(--on-accent); background:var(--accent)
   .family-toggle { width:3.25rem; margin-left:-1.75rem; padding-left:1.75rem; }
 }
 @media (width < 24rem) { .family-toggle { display:none; } .lockup > i { margin-left:11px; } }
+
+/* Learning: what a guide needs, the paths, done guides and the glossary. */
+.brief { margin:0 0 36px; border-block:1px solid var(--hair); font-size:var(--ui); line-height:1.4rem; }
+.brief > div { display:grid; grid-template-columns:8.5rem minmax(0,1fr); gap:0 16px; padding-block:9px; }
+.brief > div + div { border-top:1px solid var(--hair); }
+.brief dt { color:var(--subtle); font-size:var(--control); }
+.brief dd { margin:0; color:var(--secondary); }
+.brief a { text-decoration:underline 1px; text-underline-offset:4px; }
+.brief a:hover { color:var(--fg); }
+.terms { display:flex; flex-wrap:wrap; gap:0 16px; }
+.unfinished { margin-bottom:24px; color:var(--secondary); line-height:1.6; }
+.unfinished a { text-decoration:underline; text-underline-offset:4px; }
+.finish { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 16px; margin-bottom:16px; color:var(--secondary); font-size:var(--ui); }
+.finish button { margin-left:auto; }
+.finish button .icon { color:var(--subtle); }
+.finish button[aria-pressed=true] .icon { color:var(--mark); }
+.path { scroll-margin-top:calc(var(--header-h) + 1.5rem); }
+.paths .path + .path { margin-top:44px; }
+.path-head { display:flex; align-items:baseline; justify-content:space-between; gap:16px; }
+.path-head h2 { margin:0; }
+.path-head span { flex:none; color:var(--muted); font-size:var(--control); font-variant-numeric:tabular-nums; }
+.path > p { max-width:64ch; margin:4px 0 14px; color:var(--secondary); font-size:var(--subhead); line-height:1.55; }
+.path > ol { border-top:1px solid var(--hair); }
+.path .entry { grid-template-columns:1.25rem minmax(0,16rem) minmax(0,1fr) auto; }
+.path .entry i { color:var(--subtle); font:400 var(--caption)/20px var(--font-mono); font-size-adjust:var(--x-mono); }
+.path .entry.done i { visibility:hidden; }
+.path .entry.done i::before { content:'\2713'; position:absolute; visibility:visible; color:var(--mark); font-size:var(--control); }
+.path:target h2 { color:var(--mark); }
+.path-note { margin-top:32px; color:var(--subtle); font-size:var(--control); }
+#sidebar .tree-row a.done::after { content:'\2713'; margin-left:auto; padding-left:8px; color:var(--mark); font-size:var(--caption); }
+.glossary { margin:0; }
+.glossary > div { padding-block:16px; border-top:1px solid var(--hair); }
+.glossary > div:first-child { border-top:0; padding-top:0; }
+.glossary dt { color:var(--fg); font-weight:600; line-height:1.5; }
+.glossary dt span { margin-left:8px; color:var(--subtle); font-size:var(--ui); font-weight:400; }
+.glossary dd { margin:2px 0 0; }
+.glossary > div:target { padding-inline:16px; background:var(--accent-wash); box-shadow:inset 2px 0 var(--mark); }
+@container (width < 40rem) {
+  .path .entry { grid-template-columns:1.25rem minmax(0,1fr) auto; gap:4px 12px; }
+  .path .entry span { grid-area:2/2/3/4; }
+}
+@media (width < 40rem) {
+  .brief > div { grid-template-columns:minmax(0,1fr); }
+  .finish button { margin-left:0; }
+}
+@media (width < 80rem) { #inline-outline:not(:empty) + .brief { margin-top:-12px; border-top:0; } }
+@media print { .finish { display:none; } }

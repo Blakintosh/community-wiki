@@ -13,6 +13,13 @@ discord:
   tags:
     - blackops3
     - lui
+level: intermediate
+outcome: "Work out where a widget will land from its anchors and offsets."
+tools: ["Text editor"]
+before:
+  - title: "Creating and adding custom HUD widgets"
+    url: docs/lui/3-creating-and-adding-custom-hud-widgets
+terms: [widget, lui]
 ---
 
 # LUI Positioning

@@ -13,6 +13,14 @@ discord:
   tags:
     - blackops3
     - mapping
+level: intermediate
+outcome: "Split a large area into adjacent zones, and choose where players respawn."
+tools: ["Radiant", "Text editor"]
+before:
+  - title: "Radiant"
+    url: docs/launcher/radiant
+  - title: "A Zombies map that already builds and runs"
+terms: [zone, gsc, kvp, prefab, struct]
 ---
 # Overview
 ---

@@ -30,6 +30,7 @@ excluded_in_search: true
   {% elsif body contains '{%' or body contains '{{' %}
     {% assign body = '' %}
   {% endif %}
+  {% if item.url == '/glossary/' %}{% capture body %}{% for entry in site.data.glossary %}{{ entry.term }} {{ entry.full }} {{ entry.text }} {% endfor %}{% endcapture %}{% endif %}
   {% assign position = nil %}
   {% for start_key in home.start %}{% if start_key == item_key %}{% assign position = forloop.index %}{% endif %}{% endfor %}
   {% assign item_summary = '' %}

@@ -22,6 +22,13 @@ discord:
     - blackops3
     - weapons
     - attachments
+level: advanced
+outcome: "Give a ported weapon attachments that work without extra weapon files."
+tools: ["Maya", "APE", "HydraX"]
+before:
+  - title: "A weapon port that already works in game"
+  - title: "Confidence with Maya and APE"
+terms: [attachment-unique, xanim, gdt, zone-file]
 ---
 
 # Setting up Weapon Attachments

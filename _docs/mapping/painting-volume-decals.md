@@ -21,6 +21,14 @@ discord:
     - blackops3
     - mapping
     - decals
+level: beginner
+outcome: "Blend models into their surroundings with a decal you paint by hand."
+tools: ["Radiant"]
+before:
+  - title: "Radiant"
+    url: docs/launcher/radiant
+  - title: "A map with a model you want to blend in"
+terms: [material]
 ---
 
 # Painting Volume Decals

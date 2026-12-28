@@ -7,7 +7,7 @@ flush: true
 heading: [The BO3 Mod Tools, Manual]
 lead: Engine internals, Radiant workflows, asset pipelines, and verified field guides — maintained by the community building the tools.
 queries: [Zone splitting, Ambient rooms, Radiant, LUI, Sound aliases, APE]
-# An empty search lists these guides first. Keep them in step with _data/manual.yml tracks.
+# An empty search lists these guides first. They open the paths in _data/paths.yml.
 start:
   - docs/launcher/ape
   - docs/launcher/radiant

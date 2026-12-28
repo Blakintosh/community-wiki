@@ -18,6 +18,19 @@ Next you can view existing documents in the `_docs` folder for an idea of how to
 
 Next you'll need to edit the `toc.yml` file and add your document to it so it shows up in the sidebar. 
 
+A few extra lines of front matter help people learn from a guide. All of them are optional:
+
+| Field | What it does |
+| --- | --- |
+| `level` | `beginner`, `intermediate` or `advanced` |
+| `outcome` | What the reader will be able to do, shown on the learning paths page |
+| `before` | What they need first. Each item has a `title`, plus a `url` if it is another guide |
+| `tools` | The programs they will use |
+| `terms` | Ids from `_data/glossary.yml` that are worth knowing |
+| `status: unfinished` | Shows a notice that steps are missing |
+
+To place a guide in a learning path, add it to `_data/paths.yml`.
+
 If you want to get an idea of what features you can use such as alerts check out the official [Docsy](https://github.com/vsoch/docsy-jekyll) repo.
 
 Finally, you can file a pull request by going to the Pull requests tab which allows you to submit your changes, unless you break our guidelines or your contribution is a duplicate, we will more than likely take it on board!

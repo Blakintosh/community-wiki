@@ -26,4 +26,19 @@ Our goal is to build this wiki up with as much information as possible, and your
 
 If that workflow is daunting, drop your draft with images and assets in Discord or open an issue and we'll handle the rest.
 
+### Help people learn from your guide
+
+A few extra lines of front matter help people learn from a guide. All of them are optional:
+
+| Field | What it does |
+| --- | --- |
+| `level` | `beginner`, `intermediate` or `advanced` |
+| `outcome` | What the reader will be able to do, shown on the learning paths page |
+| `before` | What they need first. Each item has a `title`, plus a `url` if it is another guide |
+| `tools` | The programs they will use |
+| `terms` | Ids from `_data/glossary.yml` that are worth knowing |
+| `status: unfinished` | Shows a notice that steps are missing |
+
+To place a guide in a learning path, add it to `_data/paths.yml`.
+
 <a class="button" href="{{ site.repo }}">Open on GitHub</a>

@@ -12,6 +12,13 @@ discord:
   tags:
     - blackops3
     - lui
+level: intermediate
+outcome: "Have the tools and base HUD file ready to edit."
+tools: ["L3akMod"]
+before:
+  - title: "Basic scripting knowledge"
+  - title: "A Zombies map that already builds and runs"
+terms: [lui, l3akmod]
 ---
 
 # Getting Started with UI Development

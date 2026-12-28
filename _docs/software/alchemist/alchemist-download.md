@@ -16,6 +16,8 @@ discord:
     - alchemist
     - animation
     - weapons
+level: advanced
+tools: ["Alchemist"]
 ---
 
 # Download Alchemist

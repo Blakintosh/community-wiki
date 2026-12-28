@@ -18,6 +18,13 @@ discord:
     - blackops3
     - audio
     - music
+level: intermediate
+outcome: "Play and prioritise your own music from script."
+tools: ["Text editor"]
+before:
+  - title: "A Zombies map that already builds and runs"
+  - title: "Your music, already set up as sound aliases"
+terms: [alias, gsc, szc]
 ---
 
 # Using Music States

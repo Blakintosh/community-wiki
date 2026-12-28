@@ -12,6 +12,13 @@ discord:
   tags:
     - blackops3
     - lui
+level: intermediate
+outcome: "Load your own copy of the Zombies HUD in your map."
+tools: ["L3akMod", "Text editor"]
+before:
+  - title: "Getting started with UI development"
+    url: docs/lui/1-getting-started-with-ui-development
+terms: [lui, csc, zone-file]
 ---
 
 # Setting up Lua files in your map

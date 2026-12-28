@@ -23,6 +23,13 @@ discord:
     - blackops3
     - mapping
     - destructibles
+level: advanced
+status: unfinished
+tools: ["Maya or Blender", "APE"]
+before:
+  - title: "Setting up a destructible wall"
+    url: docs/asset-types/destructibles/setting-up-a-destructible-wall
+terms: [xmodel]
 ---
 
 # Setting up a Destructible Vehicle
