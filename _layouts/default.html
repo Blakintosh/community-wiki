@@ -1,72 +1,89 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" class="no-js">
 {% include head.html %}
-{% include google-analytics.html %}
-<body>
-  <div class="app">
-    {% include brandbar.html %}
-    {% include header.html %}
-
-    <div class="layout{% if page.flush %} layout--wide{% endif %}">
-      {% include sidebar.html %}
-
-      <main class="main{% if page.flush %} main--flush{% endif %}" role="main">
-        {% if page.url != '/' and page.show_breadcrumbs != false and page.flush != true %}
-          <nav class="d-print-none" aria-label="breadcrumb">
-            <ol class="breadcrumbs">
-              <li><a href="{{ site.baseurl }}/">Home</a></li>
-              {% assign crumbs = page.url | append: '/' | replace: '//', '/' | split: '/' %}
-              {% for crumb in crumbs offset: 1 %}{% if crumb != 'index' and crumb != '' %}
-                {% if forloop.last %}
-                  <li class="active">{{ page.title }}</li>
-                {% else %}
-                  <li>
-                    <a href="{{ site.baseurl }}{% assign crumb_limit = forloop.index | plus: 1 %}{% for crumb in crumbs limit: crumb_limit %}{{ crumb | append: '/' }}{% endfor %}">
-                      {% if crumb == 'docs' %}Documentation{% else %}{{ crumb | replace: '-', ' ' | replace: '_', ' ' | capitalize }}{% endif %}
-                    </a>
-                  </li>
-                {% endif %}
-              {% endif %}{% endfor %}
-            </ol>
-          </nav>
-        {% endif %}
-
-        <article class="content">
-          {{ content }}
-
-          {% if section.links %}
-          <div class="card-grid">
-            {% for child in section.links %}
-              <a class="card" href="{% if child.url %}{{ site.baseurl }}{{ child.url }}{% else %}{{ child.external_url }}{% endif %}">
-                <span class="card__title">{{ child.title }}</span>
-                {% if child.description %}<span class="card__desc">{{ child.description }}</span>{% endif %}
-              </a>
-            {% endfor %}
-          </div>
-          {% endif %}
-
-          {% if page.collection == 'docs' %}{% include prevnext.html %}{% endif %}
-          {% if page.layout != 'home' and page.flush != true %}{% include feedback.html %}{% endif %}
-        </article>
-
-        <button class="toc-toggle d-print-none" type="button" aria-controls="TableOfContents" aria-expanded="false">
-          On this page
-        </button>
-      </main>
-
-      <aside class="toc-rail d-print-none" aria-label="On this page">
-        {% unless page.not_editable %}{% include editable.html %}{% endunless %}
-        <div class="toc-title">On this page</div>
-        <nav id="TableOfContents"><ul></ul></nav>
-      </aside>
-
-      <div class="toc-overlay d-print-none" aria-hidden="true"></div>
+<body id="top" class="{% if page.layout == 'home' %}flush home{% else %}reader{% if page.flush %} directory{% endif %}{% endif %}">
+  <a class="skip" href="#{% if page.layout == 'home' %}main{% else %}content{% endif %}">Skip to content</a>
+  {% include header.html %}
+  {% capture current_key %}{% include guide-key.html url=page.url %}{% endcapture %}
+  {% if page.layout == 'home' %}
+  <div class="frame layout">
+    <div id="sections">
+      <details class="fallback-menu">
+        <summary>Menu</summary>
+        {% include brandbar.html label="Family menu" %}
+        {% include sidebar.html current=current_key %}
+        {% include community-links.html %}
+      </details>
     </div>
-
-    {% include footer.html %}
+    <main id="main" tabindex="-1">
+      {{ content }}
+      {% include scrolltop.html %}
+    </main>
   </div>
-
-  {% include scrolltop.html %}
+  {% else %}
+  {% comment %}Layouts end their heading with an intro marker. It opens the page in the
+     home hero's band, above the guide list and the text.{% endcomment %}
+  {% assign marker = '<!--/intro-->' %}
+  {% assign halves = content | split: marker %}
+  {% assign intro = '' %}
+  {% assign body = content %}
+  {% if content contains marker %}{% assign intro = halves[0] %}{% assign body = halves[1] %}{% endif %}
+  {% capture floor_slug %}{% include guide-topic.html key=current_key %}{% endcapture %}
+  {% assign floor_topic = site.data.manual.topics | where: 'slug', floor_slug | first %}
+  {% assign floor_all = false %}
+  {% if current_key == 'docs' %}{% assign floor_all = true %}{% endif %}
+  <main id="main">
+    <div class="band intro">
+      <div class="frame">
+        <div class="intro-text">
+          {% if page.show_breadcrumbs != false %}{% include breadcrumbs.html current=current_key %}{% endif %}
+          {{ intro }}
+        </div>
+        {% include floor.html stage=floor_topic.stage all=floor_all %}
+      </div>
+    </div>
+    <div class="frame layout">
+      <div id="sections">
+        <details class="fallback-menu">
+          <summary>Menu</summary>
+          {% include brandbar.html label="Family menu" %}
+          {% include sidebar.html current=current_key %}
+          {% include community-links.html %}
+        </details>
+      </div>
+      <div id="content" tabindex="-1">
+        <button id="show-sections" aria-controls="sidebar" hidden>{% include icon.html name="panel" %}Show guides</button>
+        {% if page.flush %}
+          {{ body }}
+        {% else %}
+          <article>
+            {{ body }}
+            <footer class="article-end">
+              {% unless page.search_view %}{% include tags.html %}{% endunless %}
+              {% if page.collection == 'docs' %}{% include prevnext.html current=current_key %}{% endif %}
+              {% unless page.search_view or page.not_editable %}
+                {% include editable.html %}
+                {% include feedback.html %}
+              {% endunless %}
+              {% include scrolltop.html %}
+            </footer>
+          </article>
+        {% endif %}
+      </div>
+      {% unless page.flush %}<div id="outline-rail">{% include toc.html %}</div>{% endunless %}
+    </div>
+  </main>
+  {% endif %}
+  {% include footer.html %}
+  <dialog id="drawer" aria-labelledby="menu-label">
+    <div class="drawer-head"><h2 id="menu-label">Menu</h2><button class="square" data-close aria-label="Close menu" autofocus>{% include icon.html name="close" %}</button></div>
+    <div class="drawer-body">
+      <div id="drawer-sections"></div>
+      {% include community-links.html icons=true %}
+    </div>
+  </dialog>
+  {% include search-dialog.html %}
+  {% if content contains 'class="doc-prose"' %}{% include image-viewer.html %}{% endif %}
   {% include scripts.html %}
 </body>
 </html>

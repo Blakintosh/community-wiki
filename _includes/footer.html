@@ -1,16 +1,32 @@
 <footer class="site-footer">
-  <div class="site-footer__inner">
-    <span>{{ site.title }} · made by {{ site.original_author }} · maintained by {{ site.author }} and community · part of BO3 Mod Tools{% if site.privacy %} · <a href="{{ site.privacy }}">Privacy</a>{% endif %}</span>
-    <span class="footer-links">
-      <a href="{{ site.repo }}" target="_blank" rel="noopener">GitHub<span class="ext" aria-hidden="true">&#8599;</span></a>
-      {% for link in site.data.navigation %}{% if link.external_url contains 'discord' %}
-      <a href="{{ link.external_url }}" target="_blank" rel="noopener">Discord<span class="ext" aria-hidden="true">&#8599;</span></a>
-      {% endif %}{% endfor %}
-      {% for link in site.data.brand.links %}{% unless link.current %}
-      <a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.title }}<span class="ext" aria-hidden="true">&#8599;</span></a>
-      {% endunless %}{% endfor %}
-      <a href="{{ site.baseurl }}/feed.xml">RSS</a>
-    </span>
-    <p class="site-footer__legal">BO3 Mod Tools is an independent community project. It is not affiliated with or endorsed by Activision or Treyarch. Call of Duty and Black Ops are trademarks of Activision Publishing, Inc.</p>
+  <div class="frame">
+    <div class="footer-columns">
+      <div>
+        <a class="brand" href="{{ site.data.brand.url }}">{% include brand-mark.html id="footer" %}{{ site.data.brand.name }}</a>
+        <p>Community guides for the Black Ops III Mod Tools.</p>
+        <p>Made by {{ site.original_author }} · Maintained by {{ site.author }} and the community.</p>
+      </div>
+      <nav aria-label="Family sites">
+        <h2>BO3 Mod Tools</h2>
+        {% for item in site.data.brand.links %}
+          <a href="{% if item.current %}{{ item.url | relative_url }}{% else %}{{ item.url }}{% endif %}">{{ item.title | replace: 'Library', 'Script library' }}</a>
+        {% endfor %}
+      </nav>
+      <nav aria-label="Wiki links">
+        <h2>Wiki</h2>
+        <a href="{{ '/docs/' | relative_url }}">Documentation</a>
+        {% for group in site.data.toc %}{% unless group.url %}
+          {% for item in group.links %}<a href="{% include guide-url.html key=item.url %}">{{ item.title }}</a>{% endfor %}
+        {% endunless %}{% endfor %}
+      </nav>
+      <nav aria-label="Community links">
+        <h2>Community</h2>
+        {% include community-links.html %}
+        <a href="{{ site.repo }}">GitHub</a>
+        <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+        {% if site.privacy %}<a href="{% if site.privacy contains '://' %}{{ site.privacy | escape }}{% else %}{{ site.privacy | relative_url }}{% endif %}">Privacy</a>{% endif %}
+      </nav>
+    </div>
+    <p class="legal">BO3 Mod Tools is an independent community project. It is not affiliated with or endorsed by Activision or Treyarch. Call of Duty and Black Ops are trademarks of Activision Publishing, Inc.</p>
   </div>
 </footer>

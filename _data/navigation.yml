@@ -1,4 +1,5 @@
-# Extra header navigation links (rendered after the built-in Docs/News/About).
+# Community links shared by the header, menu and footer.
 # Use external_url for off-site links; use url for internal pages.
 - title: Discord
+  icon: discord
   external_url: https://discord.gg/tzzn6zAVBz

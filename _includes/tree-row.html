@@ -1,0 +1,11 @@
+{% assign node = include.item %}
+{% assign branch_path = node.url | append: '/' %}
+{% assign current_path = include.current | append: '/' | slice: 0, branch_path.size %}
+{% assign active = false %}
+{% if branch_path == current_path %}{% assign active = true %}{% endif %}
+<div class="tree-row{% if include.topic %} tree-topic{% endif %}">
+  <a href="{% include guide-url.html key=node.url external=node.external_url %}"{% if include.current == node.url %} aria-current="page"{% elsif active %} class="ancestor"{% endif %}>{% if include.topic %}{{ include.topic.name | escape }}{% else %}{{ node.title | escape }}{% endif %}</a>
+  {% if node.links or node.children %}
+    <button class="disclosure square" aria-label="Toggle {{ node.title | escape }}" aria-controls="tree-{{ node.url | slugify }}" aria-expanded="{% if include.topic %}true{% else %}{{ active }}{% endif %}" hidden></button>
+  {% endif %}
+</div>

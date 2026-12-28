@@ -1,0 +1,17 @@
+{%- comment -%}Depth first. With group supplied, count only that branch.{%- endcomment -%}
+{%- capture keys -%}
+  {%- for branch in site.data.toc -%}
+    {%- assign prefix = branch.url | slice: 0, 5 -%}
+    {%- if prefix != 'docs/' -%}{% continue %}{%- endif -%}
+    {%- if include.group and branch.url != include.group.url -%}{% continue %}{%- endif -%}
+    {%- for parent in branch.links -%}
+      {%- assign parent_prefix = parent.url | slice: 0, 5 -%}
+      {%- if parent_prefix == 'docs/' -%}{% include guide-key.html url=parent.url %}|{%- endif -%}
+      {%- for leaf in parent.children -%}
+        {%- assign leaf_prefix = leaf.url | slice: 0, 5 -%}
+        {%- if leaf_prefix == 'docs/' -%}{% include guide-key.html url=leaf.url %}|{%- endif -%}
+      {%- endfor -%}
+    {%- endfor -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{{- keys | split: '|' | uniq | join: '|' -}}

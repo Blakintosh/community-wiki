@@ -1,0 +1,34 @@
+{% assign field_id = 'search-input' %}
+{% if include.palette %}{% assign field_id = 'palette-input' %}{% endif %}
+<div class="search-view">
+  <form action="{{ '/search/' | relative_url }}" role="search" method="get">
+    <label for="{{ field_id }}">{% include icon.html name="search" %}<span class="sr-only">Search the wiki</span></label>
+    <input type="search" name="q" id="{{ field_id }}" placeholder="Search the wiki" autocomplete="off"
+      {% if include.palette %}role="combobox" aria-controls="palette-results" aria-expanded="false" aria-autocomplete="list" autofocus{% endif %}>
+    {% if include.palette %}
+      <button type="button" class="square" data-close aria-label="Close search">{% include icon.html name="close" %}</button>
+    {% else %}<button type="submit">Search</button>{% endif %}
+  </form>
+  {% unless include.palette %}
+  <section class="tag-tools" aria-labelledby="tag-label">
+    <div class="tag-line"><h2 id="tag-label">Filter by tag</h2><button type="button" id="all-tags" aria-controls="tag-filters" aria-expanded="false">All tags</button></div>
+    <div class="tag-filters" id="tag-filters"></div>
+  </section>
+  {% endunless %}
+  <div class="search-scroll">
+    <p{% unless include.palette %} id="search-process"{% endunless %} role="status" aria-live="polite" aria-atomic="true"></p>
+    {% unless include.palette %}
+      <span id="search-query-container" class="sr-only" hidden>Results for <span id="search-query"></span></span>
+    {% endunless %}
+    <ul {% if include.palette %}id="palette-results" role="listbox" aria-label="Guides and pages"{% else %}id="search-results"{% endif %}></ul>
+    <div class="search-actions">
+      <button type="button" class="retry" hidden>Retry</button>
+      <a class="browse" href="{{ '/docs/' | relative_url }}" hidden>Browse guides</a>
+      {% if include.palette %}<a class="view-all" href="{{ '/search/' | relative_url }}" hidden>View all results</a>{% endif %}
+    </div>
+  </div>
+  <div class="search-help">
+    <span>↑ ↓ Navigate · Enter Open{% if include.palette %} · Esc Close{% endif %}</span>
+    <label><input type="checkbox" class="slash" checked> Use / to search</label>
+  </div>
+</div>

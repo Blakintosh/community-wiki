@@ -1,0 +1,55 @@
+---
+layout: null
+permalink: /search-index.json
+sitemap: false
+excluded_in_search: true
+---
+[
+{% assign entries = site.docs | concat: site.posts | concat: site.html_pages | uniq %}
+{% assign added = false %}
+{% assign none = '' | split: ',' %}
+{% assign home = site.html_pages | where: 'url', '/' | first %}
+{% for item in entries %}
+  {% assign title = item.title | strip %}
+  {% if title == empty or item.excluded_in_search or item.exclude_in_search or item.url == '/search/' %}{% continue %}{% endif %}
+  {% capture item_key %}{% include guide-key.html url=item.url %}{% endcapture %}
+  {% assign topic_name = 'Wiki' %}
+  {% for group in site.data.toc %}
+    {% unless group.url %}{% continue %}{% endunless %}
+    {% assign group_path = group.url | append: '/' %}
+    {% assign item_path = item_key | append: '/' | slice: 0, group_path.size %}
+    {% if item_path == group_path %}{% assign topic_name = group.title %}{% break %}{% endif %}
+  {% endfor %}
+  {% comment %}Directories repeat every guide. Index only their own title and summary,
+     regardless of whether Jekyll has rendered their Liquid lists yet.{% endcomment %}
+  {% assign summary_only = false %}
+  {% assign body = item.content | strip_html | strip %}
+  {% if item.flush or item.search_summary_only %}
+    {% assign summary_only = true %}
+    {% assign body = '' %}
+  {% elsif body contains '{%' or body contains '{{' %}
+    {% assign body = '' %}
+  {% endif %}
+  {% assign position = nil %}
+  {% for start_key in home.start %}{% if start_key == item_key %}{% assign position = forloop.index %}{% endif %}{% endfor %}
+  {% assign item_summary = '' %}
+  {% if item.collection == 'docs' %}{% assign item_slug = item_key | split: '/' | last %}{% assign item_summary = site.data.manual.synopsis[item_slug] | default: '' %}{% endif %}
+  {% assign url = item.url | relative_url %}
+  {% if added %},{% endif %}
+  {
+    "id": {{ url | jsonify }},
+    "url": {{ url | jsonify }},
+    "title": {{ title | jsonify }},
+    "collection": {{ item.collection | jsonify }},
+    "summaryOnly": {{ summary_only | jsonify }},
+    "section": {{ topic_name | jsonify }},
+    "tags": {{ item.tags | default: none | jsonify }},
+    "categories": {{ item.categories | default: none | jsonify }},
+    "description": {{ item.description | default: item.lead | default: '' | jsonify }},
+    "summary": {{ item_summary | jsonify }},
+    "content": {{ body | jsonify }},
+    "start": {{ position | jsonify }}
+  }
+  {% assign added = true %}
+{% endfor %}
+]

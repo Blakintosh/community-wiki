@@ -1,34 +1,61 @@
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<meta name="theme-color" content="#19212C">
-<META NAME="ROBOTS" CONTENT="INDEX, FOLLOW">
-
-<title>{% if page.title and page.title != site.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
-
-<link rel="canonical" href="{{ site.url }}{{ page.url }}">
-<link rel="alternate" type="application/rss+xml" href="{{ site.baseurl }}/feed.xml">
-<link rel="icon" href="{{ site.baseurl }}/assets/favicons/favicon.ico" sizes="16x16 32x32 48x48">
-<link rel="icon" type="image/svg+xml" href="{{ site.baseurl }}/assets/favicons/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="{{ site.baseurl }}/assets/favicons/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="{{ site.baseurl }}/assets/favicons/favicon-16x16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="{{ site.baseurl }}/assets/favicons/apple-icon-180x180.png">
-<link rel="manifest" href="{{ site.baseurl }}/assets/favicons/manifest.json">
-<meta name="msapplication-config" content="{{ site.baseurl }}/assets/favicons/browserconfig.xml">
-
-<meta property="og:title" content="{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}">
-<meta property="og:description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
-<meta property="og:type" content="website">
-<meta property="og:url" content="{{ site.url }}{{ page.url }}">
-<meta property="og:site_name" content="{{ site.title }}">
-<meta property="og:image" content="{{ site.url }}{% if page.thumbnail %}{{ page.thumbnail }}{% else %}{{ site.default_embed_thumb }}{% endif %}">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}">
-<meta name="twitter:description" content="{% if page.description %}{{ page.description | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.description }}{% endif %}">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link rel="stylesheet" href="{{ site.baseurl }}/assets/css/main.css?v={{ site.time | date: '%s' }}">
-<link rel="stylesheet" href="{{ site.baseurl }}/assets/css/palette.css?v={{ site.time | date: '%s' }}">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="{{ site.color }}">
+  <style>
+    html { background: oklch(0.225 0.005 286); }
+    html.light { background: oklch(0.955 0.003 286); }
+    @media (prefers-color-scheme: light) { html:not(.dark) { background: oklch(0.955 0.003 286); } }
+  </style>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      let choice;
+      try { choice = localStorage.getItem('bmt-wiki-theme'); } catch {}
+      if (choice !== 'light' && choice !== 'dark') choice = null;
+      const light = choice ? choice === 'light' : !!window.matchMedia?.('(prefers-color-scheme: light)').matches;
+      root.classList.replace('no-js', 'js');
+      root.classList.add(light ? 'light' : 'dark', 'no-motion');
+      root.style.colorScheme = light ? 'light' : 'dark';
+      if (choice) root.dataset.theme = choice;
+      // A page left before its styles load skips the fade. That is fine, so it is not an error.
+      for (const type of ['pageswap', 'pagereveal']) window.addEventListener(type, ({ viewTransition: fade }) => {
+        for (const step of ['ready', 'finished', 'updateCallbackDone']) fade?.[step]?.catch(() => {});
+      });
+      document.querySelector('meta[name="theme-color"]').content = light ? '#fafafb' : '{{ site.color }}';
+    })();
+  </script>
+  {% assign title = page.title | default: site.title | escape %}
+  {% assign description = page.description | default: site.description | strip_html | strip_newlines | strip %}
+  {% assign canonical = page.url | absolute_url | escape %}
+  {% assign image = page.thumbnail | default: site.default_embed_thumb %}
+  {% unless image contains '://' %}{% assign image = image | absolute_url %}{% endunless %}
+  <title>{% if page.title and page.title != site.title %}{{ title }} · {% endif %}{{ site.title | escape }}</title>
+  <meta name="robots" content="index, follow">
+  <meta name="description" content="{{ description | escape }}">
+  <link rel="canonical" href="{{ canonical }}">
+  <link rel="alternate" type="application/rss+xml" href="{{ '/feed.xml' | relative_url }}">
+  {% assign icons = '/assets/favicons/' | relative_url %}
+  <link rel="icon" href="{{ icons }}favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ icons }}favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="{{ icons }}favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ icons }}apple-icon-180x180.png">
+  <link rel="icon" type="image/svg+xml" href="{{ icons }}favicon.svg">
+  <link rel="manifest" href="{{ icons }}manifest.json">
+  <meta name="msapplication-config" content="{{ icons }}browserconfig.xml">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:description" content="{{ description | escape }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:site_name" content="{{ site.title | escape }}">
+  <meta property="og:image" content="{{ image | escape }}">
+  <meta name="twitter:card" content="{% if page.thumbnail %}summary{% else %}summary_large_image{% endif %}">
+  <meta name="twitter:title" content="{{ title }}">
+  <meta name="twitter:description" content="{{ description | truncate: 160 | escape }}">
+  <link rel="preload" href="{{ '/assets/fonts/public-sans-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  {% assign sheets = 'datum main prose palette manual' | split: ' ' %}
+  {% for sheet in sheets %}<link rel="stylesheet" href="{{ '/assets/css/' | relative_url }}{{ sheet }}.css">
+  {% endfor %}
+  {% include google-analytics.html %}
 </head>

@@ -1,1 +1,2 @@
-<a href="{{ site.baseurl }}/docs/{{ include.path }}">{% if include.name %}{{ include.name }}{% else %}{{ include.path }}{% endif %}</a>
+{% assign doc_path = 'docs/' | append: include.path %}
+<a href="{% include guide-url.html key=doc_path %}">{{ include.name | default: include.path | escape }}</a>

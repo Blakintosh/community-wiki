@@ -1,0 +1,16 @@
+{%- assign destination = include.key | default: include.external -%}
+{%- if destination contains '://' -%}
+  {{- destination -}}
+{%- else -%}
+  {%- capture bare -%}{% include guide-key.html url=destination %}{%- endcapture -%}
+  {%- assign path = '/' | append: bare -%}
+  {%- assign directory = path | append: '/' -%}
+  {%- assign file = path | append: '.html' -%}
+  {%- assign routes = site.docs | concat: site.html_pages -%}
+  {%- for route in routes -%}
+    {%- if route.url == path or route.url == directory or route.url == file -%}
+      {{- route.url | relative_url -}}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}

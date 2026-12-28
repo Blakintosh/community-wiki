@@ -1,0 +1,6 @@
+{%- comment -%}The manual topic slug for a guide key such as docs/mapping/split-zones.{%- endcomment -%}
+{%- assign topic_parts = include.key | split: '/' -%}
+{%- if topic_parts[0] == 'docs' -%}
+  {%- assign topic_match = site.data.manual.topics | where: 'slug', topic_parts[1] | first -%}
+  {%- if topic_match -%}{{- topic_match.slug -}}{%- endif -%}
+{%- endif -%}

@@ -1,12 +1,24 @@
 name: BO3 Mod Tools
 url: https://bo3modtools.com
+summary: Desktop tools, community add-ons and the rest of the family.
+# The family, in menu and footer order. mark is the site's path in Datum's FamilyMark.
 links:
   - title: Tools
-    url: https://gscode.net/tools
+    url: https://bo3modtools.com/#tools
   - title: Library
-    url: https://gscode.net/library
-  - title: Assets
+    url: https://bo3modtools.com/library
+    summary: Functions, fields and Radiant keys.
+    mark: M0 8 8 2V30H0ZM11 2 18 7.25V30H11ZM20.4 10.6 27.2 8.9 32 28.3 25.2 30Z
+  - title: Assetplace
     url: https://assets.bo3modtools.com
+    summary: Find assets for your map or mod.
+    mark: M0 8 8 2H32L24 8ZM0 10.5H22V30H0ZM4.5 15V23.5L13.5 15ZM17.5 25.5V17L8.5 25.5ZM24.5 10.75 32 5.125V24.375L24.5 30Z
+  - title: GSCode
+    url: https://gscode.net
+    summary: Write GSC, CSC and GSH in VS Code.
+    mark: M0 12H2L4 10V4L8 0H13V5H11L9 7V12L6 15H0ZM0 20H2L4 22V28L8 32H13V27H11L9 25V20L6 17H0ZM32 12H30L28 10V4L24 0H19V5H21L23 7V12L26 15H32ZM32 20H30L28 22V28L24 32H19V27H21L23 25V20L26 17H32Z
   - title: Wiki
-    url: https://wiki.bo3modtools.com
+    url: /
     current: true
+    summary: Guides written by other modders.
+    mark: M4.5 2 14.5 7V23.5L4.5 18.5ZM27.5 2 17.5 7V23.5L27.5 18.5ZM0 6H2.5V20.5L16 27.25 29.5 20.5V6H32V22L16 30 0 22Z

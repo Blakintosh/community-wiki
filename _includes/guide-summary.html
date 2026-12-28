@@ -1,0 +1,2 @@
+{%- assign summary_slug = include.key | split: '/' | last -%}
+{{- site.data.manual.synopsis[summary_slug] | default: include.doc.description | strip -}}

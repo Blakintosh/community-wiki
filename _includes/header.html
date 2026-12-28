@@ -1,31 +1,30 @@
 <header class="site-header">
-  <div class="site-header__inner">
-    <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-controls="sidebar" aria-expanded="false">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-    </button>
-
-    <a class="brand" href="{{ site.baseurl }}/" aria-label="{{ site.title }} home">
-      <img class="brand__mark" src="{{ site.baseurl }}/assets/favicons/favicon.svg" alt="" width="17" height="17">
-      Wiki
-    </a>
-
-    <nav class="nav" aria-label="Primary">
-      <a href="{{ site.baseurl }}/docs/">Docs</a>
-      <a href="{{ site.baseurl }}/news/">News</a>
-      <a href="{{ site.baseurl }}/about/">About</a>
-      {% for link in site.data.navigation %}{% if link.external_url %}
-        <a href="{{ link.external_url }}" target="_blank" rel="noopener">{{ link.title }}<span class="ext" aria-hidden="true">&#8599;</span></a>
-      {% endif %}{% endfor %}
+  <div class="frame masthead">
+    <div class="lockup">
+      <a class="brand" href="{{ site.data.brand.url }}" aria-label="{{ site.data.brand.name }} home" title="{{ site.data.brand.name }}">{% include brand-mark.html id="header" %}</a>
+      <button class="family-toggle" popovertarget="family-menu" aria-label="{{ site.data.brand.name }} sites"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button>
+      <i aria-hidden="true"></i>
+      <a class="product" href="{{ '/' | relative_url }}" aria-label="Wiki home">{% include wiki-mark.html %}Wiki</a>
+    </div>
+    <nav class="site-nav" aria-label="Wiki">
+      {% assign nav_section = page.url | slice: 0, 6 %}
+      <a href="{{ '/docs/' | relative_url }}"{% if page.url == '/docs/' %} aria-current="page"{% elsif nav_section == '/docs/' %} aria-current="true"{% endif %}>All guides</a>
+      <a href="{{ '/news/' | relative_url }}"{% if page.url == '/news/' %} aria-current="page"{% endif %}>News</a>
+      <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
     </nav>
-
-    <div class="header-spacer"></div>
-
-    {% if site.repo %}
-    <a class="gh-source" href="{{ site.repo }}" target="_blank" rel="noopener" title="{{ site.github_user }}/{{ site.github_repo }} on GitHub">
-      <svg viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-      <span class="gh-source__stars"><span id="gh-stars">—</span></span>
+    <a class="header-search search-trigger" href="{{ '/search/' | relative_url }}" aria-label="Search wiki">
+      {% include icon.html name="search" %}
+      <span>Search wiki</span><kbd data-shortcut>Ctrl K</kbd>
     </a>
-    {% endif %}
-
+    <div class="header-links">{% include community-links.html icons=true %}</div>
+    <button class="square" id="theme-toggle" hidden>{% include icon.html name="theme" %}</button>
+    <button class="square" id="menu-toggle" aria-label="Open menu" aria-controls="drawer" aria-haspopup="dialog" hidden>{% include icon.html name="menu" %}</button>
   </div>
+  {% unless page.flush %}<div id="progress" aria-hidden="true"></div>{% endunless %}
 </header>
+<nav id="family-menu" popover aria-label="{{ site.data.brand.name }} sites">
+  <a class="brand" href="{{ site.data.brand.url }}">{% include brand-mark.html id="menu" %}<span><b>{{ site.data.brand.name }}</b><small>{{ site.data.brand.summary }}</small></span></a>
+  {%- for link in site.data.brand.links %}{% unless link.mark %}{% continue %}{% endunless %}
+  <a href="{% if link.current %}{{ link.url | relative_url }}{% else %}{{ link.url | escape }}{% endif %}"{% if link.current %} aria-current="true"{% endif %}><svg viewBox="0 0 32 32" width="24" height="24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="{{ link.mark }}"/></svg><span><b>{{ link.title | replace: 'Library', 'Script library' }}</b><small>{% if link.current %}You’re here{% else %}{{ link.summary }}{% endif %}</small></span></a>
+  {%- endfor %}
+</nav>

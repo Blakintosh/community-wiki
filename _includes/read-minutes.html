@@ -1,0 +1,3 @@
+{%- comment -%}Reading time from a rendered body: 200 words a minute, at least one.{%- endcomment -%}
+{%- assign read_words = include.body | strip_html | number_of_words -%}
+{{- read_words | divided_by: 200 | at_least: 1 -}}

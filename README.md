@@ -1,5 +1,5 @@
 <p align="center">
-<img src="assets/img/logo_big.png">
+<img src="assets/favicons/favicon.svg" width="96" alt="">
 </p>
 
 <h1 align="center">Welcome to the BO3 Mod Tools Wiki</h1>

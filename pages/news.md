@@ -1,5 +1,6 @@
 ---
 layout: page
+search_summary_only: true
 title: News
 permalink: /news/
 description: Site and community announcements.
@@ -21,7 +22,7 @@ For site changes, see the [commit history](https://github.com/{{ site.github_use
 {% endfor %}
 
 {% if site.posts.size == 0 %}
-<div class="alert alert-info" role="note"><div><h4 class="alert-heading">Nothing yet</h4><div>No news posts have been published. Follow the <a href="https://discord.gg/tzzn6zAVBz" target="_blank" rel="noopener">Discord</a> for announcements in the meantime.</div></div></div>
+<div class="alert alert-info" role="note"><div><div class="alert-heading">Nothing yet</div><div>No news posts have been published. Follow the <a href="{{ site.data.navigation.first.external_url }}" target="_blank" rel="noopener">Discord</a> for announcements in the meantime.</div></div></div>
 {% else %}
 Want to see more? See the <a href="{{ site.baseurl }}/archive/">News Archive</a>.
 {% endif %}

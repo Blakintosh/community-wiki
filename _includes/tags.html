@@ -1,7 +1,7 @@
-{% if page.tags %}
-<div class="page-tags">
-  {% for tag in page.tags %}
-    <a class="chip" href="{% if site.tag_search_endpoint %}{{ site.tag_search_endpoint }}{{ tag }}{% else %}{{ site.baseurl }}/tags/#{{ tag }}{% endif %}">{{ tag }}</a>
-  {% endfor %}
-</div>
+{% if page.tags.size > 0 %}
+  <div class="page-tags">
+    {% for tag in page.tags %}
+      <a href="{% if site.tag_search_endpoint %}{{ site.tag_search_endpoint }}{{ tag | url_encode }}{% else %}{{ '/tags/' | relative_url }}#{{ tag | replace: '/', '-' | url_encode | replace: '+', '%20' }}{% endif %}"><span>{{ tag | escape }}</span></a>
+    {% endfor %}
+  </div>
 {% endif %}

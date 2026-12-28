@@ -1,0 +1,120 @@
+# The manual's editorial layer: topic cards, home tracks, the pipeline
+# blueprint, featured guides and short card summaries. Guide keys match
+# _data/toc.yml. Topics use the same order here and there.
+# Icons are 24 by 24 stroke paths. stage is the floor of the blueprint (see
+# stages below) that the topic's pages show in their heading.
+
+topics:
+  - slug: launcher
+    stage: 3
+    name: Launcher
+    summary: Find your way around Radiant and the Asset Property Editor.
+    icon: M3 4h18v16H3zM3 8h18M7 11l3 3-3 3m6 0h4
+  - slug: mapping
+    stage: 0
+    name: Mapping
+    summary: Build playable spaces and control where players and zombies spawn.
+    icon: M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16
+  - slug: asset-types
+    stage: 1
+    name: Asset Types
+    summary: Set up game assets and define how they react in a map.
+    icon: M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5
+  - slug: sounds
+    stage: 1
+    name: Sounds
+    summary: Work with ambient rooms, localized audio and music states.
+    icon: M2 10v4m4-8v12m4-16v20m4-16v12m4-10v8m4-6v4
+  - slug: lui
+    stage: 2
+    name: LUI
+    summary: Write Lua, build HUD widgets and position them on screen.
+    icon: M2 4h20v16H2zM2 9h20M9 9v11M5 6.5h1m1.5 0h1
+  - slug: software
+    stage: 1
+    name: Software
+    summary: Use community tools to convert files and prepare assets.
+    icon: M4 3h6v6H4zM14 3h6v6h-6zM4 14h6v6H4zM14 17h7m-3.5-3.5v7
+
+# Card and header summaries, keyed by the guide's last path segment. A guide
+# without an entry uses its own description.
+synopsis:
+  split-zones: Split a large space into adjacent zones to keep zombie spawns and player respawns nearby.
+  isolated-zones: Keep zombies out of an isolated area until a player enters it.
+  ambient-rooms: Change the reverb and ambient sound as players move between rooms.
+  positioning: Try different anchors and offsets in a live HUD layout.
+  ape: Inspect game assets, edit their properties and find your way around APE.
+  radiant: Navigate the four viewports and find entities, prefabs and their properties.
+  fab2cod-outputs: Review the files Fab2Cod produces after conversion.
+  fab2cod-usage: Follow the steps to convert assets with Fab2Cod.
+  2-setting-up-lua-files-in-your-map: Load a custom HUD script and include the Lua file in your map’s zone.
+  3-creating-and-adding-custom-hud-widgets: Build a HUD widget in Lua and add it to your map.
+  1-getting-started-with-ui-development: Set up the tools and files for your first custom HUD.
+  destructibles: Define damage states and configure how a destructible changes in game.
+
+# Home: the "Start here" strip. The same guides lead an empty search.
+tracks:
+  - title: Environment & Launcher
+    outcome: Open the Asset Property Editor and learn where asset settings live.
+    guide: docs/launcher/ape
+  - title: Mapping & Lighting in Radiant
+    outcome: Use the editor’s four viewports to plan a room and inspect it in 3D.
+    guide: docs/launcher/radiant
+  - title: Zones, Assets & Scripting
+    outcome: Load a Lua script and package your custom HUD with the map.
+    guide: docs/lui/2-setting-up-lua-files-in-your-map
+
+# Home: the four decks of the pipeline blueprint. Each opens /docs/?stage=N.
+stages:
+  - name: Radiant
+    caption: Mapping
+    guides:
+      - docs/mapping/painting-volume-decals
+      - docs/mapping/isolated-zones
+      - docs/mapping/split-zones
+  - name: APE
+    caption: Assets & sounds
+    guides:
+      - docs/launcher/ape
+      - docs/asset-types/destructibles
+      - docs/asset-types/weapon-attachments
+      - docs/sounds/ambient-rooms
+      - docs/sounds/localized-sounds
+      - docs/sounds/music-states
+  - name: GSC / LUI
+    caption: Scripting & UI
+    guides:
+      - docs/lui/1-getting-started-with-ui-development
+      - docs/lui/2-setting-up-lua-files-in-your-map
+      - docs/lui/3-creating-and-adding-custom-hud-widgets
+      - docs/lui/positioning
+      - docs/sounds/music-states
+  - name: Launcher & Linker
+    caption: Build & zone
+    guides:
+      - docs/lui/2-setting-up-lua-files-in-your-map
+      - docs/launcher/ape
+      - docs/launcher/radiant
+      - docs/sounds/music-states
+
+# Home: "Featured field guides". Images are static files under assets/img.
+features:
+  - guide: docs/mapping/split-zones
+    image: /assets/img/mapping/zones/radiant_start_zone.png
+    width: 1102
+    height: 744
+  - guide: docs/sounds/ambient-rooms
+    image: /assets/img/featured/ambient-rooms.png
+    width: 920
+    height: 424
+  - guide: docs/lui/positioning
+    image: /assets/img/featured/lui-positioning.png
+    width: 764
+    height: 430
+
+# Search shortcuts that should open a specific page first.
+aliases:
+  zone splitting: /docs/mapping/split-zones
+  sound aliases: /docs/sounds/music-states
+  ape: /docs/launcher/ape
+  lui: /docs/lui/

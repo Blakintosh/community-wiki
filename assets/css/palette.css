@@ -1,69 +1,7 @@
----
-layout: null
-excluded_in_search: true
----
-/* Code highlighting (Rouge / kramdown) — Datum palette.
-   Chalk for plain tokens, teal/bright for the things you look for, sky for
-   numbers and attributes, violet only for keywords. No warm colours. */
-
-.highlight, .highlight pre { background: transparent !important; color: #E2EAEC; }
-.highlight table td { padding: 5px; }
-.highlight table pre { margin: 0; }
-
-/* Comments */
-.highlight .c, .highlight .ch, .highlight .cd, .highlight .cpf,
-.highlight .cm, .highlight .c1, .highlight .cs { color: #8593A0; }
-.highlight .cp { color: #7BEFDD; font-weight: 500; }
-
-/* Errors */
-.highlight .err { color: #FF5C7A; background-color: transparent; }
-
-/* Generic (diffs, output) */
-.highlight .gd { color: #FF5C7A; background-color: rgba(255, 92, 122, 0.08); }
-.highlight .ge { font-weight: 500; }
-.highlight .gr { color: #FF5C7A; }
-.highlight .gh { color: #5FC6E0; font-weight: 500; }
-.highlight .gi { color: #3ED1BD; background-color: rgba(62, 209, 189, 0.08); }
-.highlight .go { color: #96A4AC; }
-.highlight .gp { color: #96A4AC; }
-.highlight .gs { font-weight: 500; }
-.highlight .gu { color: #7BEFDD; font-weight: 500; }
-.highlight .gt { color: #FF5C7A; }
-
-/* Keywords */
-.highlight .k, .highlight .kc, .highlight .kd, .highlight .kn,
-.highlight .kp, .highlight .kr, .highlight .kv { color: #8B7BFF; font-weight: 500; }
-.highlight .kt { color: #5FC6E0; font-weight: 500; }
-
-/* Numbers */
-.highlight .m, .highlight .mb, .highlight .mf, .highlight .mh,
-.highlight .mi, .highlight .mo, .highlight .mx, .highlight .il { color: #5FC6E0; }
-
-/* Strings */
-.highlight .s, .highlight .sa, .highlight .sb, .highlight .sc, .highlight .sd,
-.highlight .s1, .highlight .s2, .highlight .se, .highlight .sh,
-.highlight .si, .highlight .sx, .highlight .dl { color: #7BEFDD; }
-.highlight .sr { color: #7BEFDD; }
-.highlight .ss { color: #3ED1BD; }
-
-/* Names */
-.highlight .na { color: #5FC6E0; }
-.highlight .bp { color: #96A4AC; }
-.highlight .nb { color: #3ED1BD; }
-.highlight .nc { color: #E2EAEC; font-weight: 500; }
-.highlight .no { color: #5FC6E0; }
-.highlight .nd { color: #7BEFDD; }
-.highlight .ni { color: #7BEFDD; }
-.highlight .ne { color: #FF5C7A; font-weight: 500; }
-.highlight .nf, .highlight .fm { color: #3ED1BD; font-weight: 500; }
-.highlight .nl { color: #3ED1BD; }
-.highlight .nn { color: #96A4AC; }
-.highlight .nt { color: #5FC6E0; }
-.highlight .nv, .highlight .vc, .highlight .vg, .highlight .vi { color: #E2EAEC; }
-
-/* Operators / punctuation */
-.highlight .o, .highlight .ow { color: #96A4AC; }
-.highlight .p { color: #96A4AC; }
-
-/* Whitespace */
-.highlight .w { color: transparent; }
+/* Rouge block tokens on Datum's well surface. Unknown languages inherit fg. */
+.doc-prose pre :is(.c, .c1, .cm, .cs, .ch, .cd, .cpf, .go, .gp) { color: var(--muted); }
+.doc-prose pre :is(.k, .kc, .kd, .kn, .kp, .kr, .kt, .kv, .ow, .cp) { color: var(--accent-text); font-weight: 600; }
+.doc-prose pre :is(.nf, .fm, .nb, .nt, .nd, .na) { color: var(--accent-text); }
+.doc-prose pre :is(.s, .s1, .s2, .sa, .sb, .sc, .dl, .sd, .se, .sh, .si, .sx, .sr, .ss, .gi) { color: var(--positive); }
+.doc-prose pre :is(.m, .mb, .mi, .mf, .mh, .mo, .il, .mx) { color: var(--caution); }
+.doc-prose pre :is(.err, .gr, .gd, .gt, .ne) { color: var(--danger); text-decoration: underline; }

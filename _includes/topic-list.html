@@ -1,0 +1,36 @@
+{% assign topic = include.topic %}
+{% capture ordered %}{% include guide-order.html group=topic %}{% endcapture %}
+{% assign total = ordered | split: '|' | size %}
+{% assign slug = topic.url | split: '/' | last %}
+<section class="topic">
+  <div class="topic-head">
+    {% if include.landing %}
+      <h2>Guides</h2>
+    {% else %}
+      {% capture landing_url %}{% include guide-url.html key=topic.url %}{% endcapture %}
+      <h2 id="section-{{ slug }}"><a href="{{ landing_url }}">{{ topic.title | escape }}</a></h2>
+    {% endif %}
+    <span>{{ total }} guide{% if total != 1 %}s{% endif %}</span>
+  </div>
+  {% unless include.summary or include.landing %}
+    {% assign landing = site.html_pages | where: 'url', landing_url | first %}
+    {% if landing.description %}<p>{{ landing.description | escape }}</p>{% endif %}
+  {% endunless %}
+  <ul>
+    {% for item in topic.links %}
+      <li>
+        <div class="topic-row">
+          {% include topic-link.html item=item summary=include.summary %}
+          {% if item.children and include.summary %}
+            <button class="square disclosure" aria-controls="children-{{ item.url | slugify }}" aria-expanded="false" aria-label="Toggle {{ item.title | escape }} guides" hidden></button>
+          {% endif %}
+        </div>
+        {% if item.children %}
+          <ul id="children-{{ item.url | slugify }}">
+            {% for child in item.children %}<li>{% include topic-link.html item=child summary=include.summary %}</li>{% endfor %}
+          </ul>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+</section>

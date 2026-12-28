@@ -1,0 +1,8 @@
+{%- assign glyph_size = include.px | default: 18 -%}
+{%- case include.name -%}
+  {%- when 'arrow' -%}{%- assign glyph_path = 'M4 12h16m-7-7 7 7-7 7' -%}
+  {%- when 'clock' -%}{%- assign glyph_path = 'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 6v6l4 2' -%}
+  {%- when 'search' -%}{%- assign glyph_path = 'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6' -%}
+  {%- else -%}{%- assign glyph_path = include.d -%}
+{%- endcase -%}
+<svg class="icon" aria-hidden="true" width="{{ glyph_size }}" height="{{ glyph_size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="{{ glyph_path }}"/></svg>

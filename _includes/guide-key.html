@@ -1,0 +1,9 @@
+{%- assign key = include.url | split: '/' | join: '/' -%}
+{%- assign first_char = key | slice: 0 -%}
+{%- if first_char == '/' -%}{%- assign key = key | remove_first: '/' -%}{%- endif -%}
+{%- assign suffix = key | slice: -5, 5 -%}
+{%- if suffix == '.html' -%}
+  {%- assign length = key.size | minus: 5 -%}
+  {%- assign key = key | slice: 0, length -%}
+{%- endif -%}
+{{- key -}}

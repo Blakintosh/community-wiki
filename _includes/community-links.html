@@ -1,0 +1,3 @@
+{% for item in site.data.navigation %}
+  <a href="{% if item.external_url %}{{ item.external_url | escape }}{% else %}{{ item.url | relative_url }}{% endif %}">{% if include.icons and item.icon == 'discord' %}{% include discord-mark.html %}{% endif %}{{ item.title | escape }}</a>
+{% endfor %}

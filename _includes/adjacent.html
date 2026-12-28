@@ -1,0 +1,5 @@
+{% capture href %}{% include guide-url.html key=include.key %}{% endcapture %}
+{% assign adjacent_doc = site.docs | where: 'url', href | first %}
+{% capture adjacent_slug %}{% include guide-topic.html key=include.key %}{% endcapture %}
+{% assign adjacent_topic = site.data.manual.topics | where: 'slug', adjacent_slug | first %}
+<a rel="{{ include.rel }}" href="{{ href }}"><span>{% if include.rel == 'prev' %}← {{ include.label }}{% else %}{{ include.label }} →{% endif %}</span>{{ adjacent_doc.title | escape }}{% if adjacent_topic %}<small>{{ adjacent_topic.name | escape }} · {% include read-minutes.html body=adjacent_doc.content %} min read</small>{% endif %}</a>

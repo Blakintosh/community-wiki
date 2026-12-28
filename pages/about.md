@@ -13,7 +13,7 @@ The wiki was originally developed by **Philip/Scobalula**. It is now maintained 
 
 ## Support
 
-If you need help, please don't hesitate to [open an issue]({{ site.repo }}/issues) or join us on [Discord](https://discord.gg/tzzn6zAVBz).
+If you need help, please don't hesitate to [open an issue]({{ site.repo }}/issues) or join us on [Discord]({{ site.data.navigation.first.external_url }}).
 
 ## Contributing
 
@@ -26,15 +26,4 @@ Our goal is to build this wiki up with as much information as possible, and your
 
 If that workflow is daunting, drop your draft with images and assets in Discord or open an issue and we'll handle the rest.
 
-<div class="panel handles handles--active">
-  <span class="tab">Contribute</span>
-  <div class="panel__brush brush brush--active">
-    <div class="panel__body">
-      <div>
-        <h3>Know something we don't?</h3>
-        <p>Fork the repo, add a page under <code>_docs/</code>, register it in <code>toc.yml</code>, open a PR.</p>
-      </div>
-      <a class="btn btn--primary" href="{{ site.repo }}" target="_blank" rel="noopener">Open on GitHub</a>
-    </div>
-  </div>
-</div>
+<a class="button" href="{{ site.repo }}">Open on GitHub</a>

@@ -1,1 +1,4 @@
-<script src="{{ site.baseurl }}/assets/js/main.js?v={{ site.time | date: '%s' }}"></script>
+<script defer src="{{ '/assets/js/main.js' | relative_url }}"></script>
+{% if content contains 'class="doc-prose"' %}<script defer src="{{ '/assets/js/reader.js' | relative_url }}"></script>{% endif %}
+{% if content contains 'data-lui-positioning-demo' %}<script defer src="{{ '/assets/js/lui-positioning.js' | relative_url }}"></script>{% endif %}
+<script defer src="{{ '/assets/js/search.js' | relative_url }}" data-index="{{ '/search-index.json' | relative_url }}" data-lunr="{{ '/assets/js/lunr.min.js' | relative_url }}" data-aliases="{{ site.data.manual.aliases | jsonify | escape }}"></script>

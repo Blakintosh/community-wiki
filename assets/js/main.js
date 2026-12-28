@@ -1,706 +1,251 @@
----
-exclude_in_search: true
-layout: null
----
-/* BO3 Mod Tools Wiki — theme JS (vanilla, no dependencies) */
-(function () {
-  'use strict';
+(() => {
+  const root = document.documentElement;
+  const theme = document.querySelector('#theme-toggle');
+  const key = 'bmt-wiki-theme';
+  const system = window.matchMedia?.('(prefers-color-scheme: light)');
+  let choice = root.dataset.theme;
+  delete root.dataset.theme;
+  let frame;
 
-  var SEARCH_URL = "{{ site.baseurl }}/search/";
-
-  // -------- Search redirect (any input.js-search) --------
-  document.addEventListener('keypress', function (e) {
-    if (e.key !== 'Enter') return;
-    var t = e.target;
-    if (!(t && t.classList && t.classList.contains('js-search'))) return;
-    e.preventDefault();
-    var q = t.value || '';
-    window.location.href = SEARCH_URL + '?q=' + encodeURIComponent(q);
-  });
-
-  // -------- "/" focuses the nearest visible search box --------
-  document.addEventListener('keydown', function (e) {
-    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
-    var t = e.target;
-    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
-    var boxes = document.querySelectorAll('input.js-search');
-    for (var i = 0; i < boxes.length; i++) {
-      if (boxes[i].offsetParent) { e.preventDefault(); boxes[i].focus(); return; }
-    }
-  });
-
-  // -------- Mobile sidebar toggle --------
-  var menuBtn = document.querySelector('.menu-toggle');
-  var sidebar = document.querySelector('.sidebar');
-  var overlay = document.querySelector('.sidebar-overlay');
-  function closeSidebar() {
-    if (sidebar) sidebar.classList.remove('open');
-    if (overlay) overlay.classList.remove('visible');
-    if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
-  }
-  if (menuBtn && sidebar) {
-    menuBtn.addEventListener('click', function () {
-      var open = sidebar.classList.toggle('open');
-      if (overlay) overlay.classList.toggle('visible', open);
-      menuBtn.setAttribute('aria-expanded', String(open));
+  function applyTheme() {
+    const light = choice ? choice === 'light' : !!system?.matches;
+    root.classList.add('no-motion');
+    root.classList.toggle('light', light);
+    root.classList.toggle('dark', !light);
+    root.style.colorScheme = light ? 'light' : 'dark';
+    document.querySelector('meta[name="theme-color"]').content = light ? '#fafafb' : '#222226';
+    theme.title = light ? 'Switch to dark mode' : 'Switch to light mode';
+    theme.setAttribute('aria-label', theme.title);
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => root.classList.remove('no-motion'));
     });
   }
-  if (overlay) overlay.addEventListener('click', closeSidebar);
 
-  // -------- Mobile TOC drawer toggle --------
-  var tocToggle = document.querySelector('.toc-toggle');
-  var tocRail = document.querySelector('.toc-rail');
-  var tocOverlay = document.querySelector('.toc-overlay');
-  function closeToc() {
-    if (tocRail) tocRail.classList.remove('open');
-    if (tocOverlay) tocOverlay.classList.remove('visible');
-    if (tocToggle) tocToggle.setAttribute('aria-expanded', 'false');
-  }
-  if (tocToggle && tocRail) {
-    tocToggle.addEventListener('click', function () {
-      var isOpen = tocRail.classList.toggle('open');
-      if (tocOverlay) tocOverlay.classList.toggle('visible', isOpen);
-      tocToggle.setAttribute('aria-expanded', String(isOpen));
-    });
-  }
-  if (tocOverlay) tocOverlay.addEventListener('click', closeToc);
-  window.addEventListener('resize', function () {
-    if (window.innerWidth > 1200) closeToc();
+  theme.addEventListener('click', () => {
+    choice = root.classList.contains('dark') ? 'light' : 'dark';
+    applyTheme();
+    try { localStorage.setItem(key, choice); } catch {}
   });
-
-  // -------- Header link "active" highlighting --------
-  var path = window.location.pathname.replace(/\/+$/, '');
-  document.querySelectorAll('.nav a, .nav-tree a').forEach(function (a) {
-    var href = a.getAttribute('href');
-    if (!href) return;
-    var hp = href.replace(/\/+$/, '');
-    if (hp && hp !== '' && (path === hp || (hp !== '{{ site.baseurl }}' && path.indexOf(hp) === 0))) {
-      a.classList.add('active');
-    }
+  system?.addEventListener('change', () => { if (!choice) applyTheme(); });
+  window.addEventListener('storage', event => {
+    if (event.key !== key && event.key !== null) return;
+    choice = ['dark', 'light'].includes(event.newValue) ? event.newValue : null;
+    applyTheme();
   });
+  applyTheme();
+  theme.hidden = false;
 
-  // -------- Permalink anchors on headings --------
-  ['h2', 'h3', 'h4'].forEach(function (tag) {
-    document.querySelectorAll('.content ' + tag).forEach(function (h) {
-      if (!h.id) return;
-      if (h.querySelector('.headerlink')) return;
-      var a = document.createElement('a');
-      a.className = 'headerlink';
-      a.href = '#' + h.id;
-      a.title = 'Permanent link';
-      a.textContent = '¶';
-      h.appendChild(a);
-    });
-  });
-
-  // -------- Sliding markers --------
-  // A marker is one absolutely positioned element that moves to cover a link:
-  // translateY to its top, height to its box. CSS does the easing.
-  function makeSlider(root, marker) {
-    // offsetTop is relative to the nearest positioned ancestor, so walk up to
-    // the rail itself.
-    function topWithin(el) {
-      var y = 0;
-      while (el && el !== root) { y += el.offsetTop; el = el.offsetParent; }
-      return y;
-    }
-    function to(el, hover) {
-      if (!el) { marker.classList.remove('is-on'); return; }
-      marker.style.setProperty('--y', topWithin(el) + 'px');
-      marker.style.height = el.offsetHeight + 'px';
-      marker.classList.add('is-on');
-      marker.classList.toggle('is-hover', !!hover);
-    }
-    to.measure = topWithin;
-    return to;
-  }
-
-  // -------- Sidebar backer: the hover wash, and only the hover wash --------
-  // The current entry's wash is static CSS. The backer appears on the first
-  // hovered or focused entry, slides between entries, and fades out when
-  // the pointer leaves the tree. Hiding it keeps its last position so the
-  // next hover fades in from there rather than sliding from the top.
-  var navTree = document.querySelector('.nav-tree');
-  var navBacker = navTree && navTree.querySelector('.nav-tree__backer');
-  if (navTree && navBacker) {
-    var navLinks = navTree.querySelectorAll('.nav-tree__item > a, .nav-tree__sub a');
-    var navActive = navTree.querySelector('.nav-tree__item > a.active, .nav-tree__sub a.active');
-    var moveBacker = makeSlider(navTree, navBacker);
-    var hideBacker = function () { moveBacker(null); };
-    // Park it, hidden, on the current entry so the first hover fades in
-    // there instead of sliding down from the top of the tree.
-    var park = function () {
-      if (!navActive) return;
-      navBacker.style.transition = 'none';
-      moveBacker(navActive, true);
-      navBacker.classList.remove('is-on');
-      void navBacker.offsetHeight;
-      navBacker.style.transition = '';
-    };
-    park();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(park);
-    navLinks.forEach(function (a) {
-      a.addEventListener('mouseenter', function () { moveBacker(a, true); });
-      a.addEventListener('focus', function () { moveBacker(a, true); });
-    });
-    navTree.addEventListener('mouseleave', hideBacker);
-    navTree.addEventListener('focusout', function (e) { if (!navTree.contains(e.relatedTarget)) hideBacker(); });
-  }
-
-  // -------- Build right-rail TOC from headings --------
-  var tocRoot = document.getElementById('TableOfContents');
-  if (tocRoot) {
-    var headings = document.querySelectorAll('.content h2, .content h3');
-    if (headings.length === 0) {
-      var rail = document.querySelector('.toc-rail .toc-title');
-      if (rail) rail.style.display = 'none';
-    } else {
-      var rootUl = document.createElement('ul');
-      var currentH2Ul = null;
-      headings.forEach(function (h) {
-        if (!h.id) {
-          h.id = h.textContent.toLowerCase().trim().replace(/\s+/g, '-').replace(/[^\w-]/g, '');
-        }
-        var li = document.createElement('li');
-        var a = document.createElement('a');
-        a.href = '#' + h.id;
-        a.textContent = h.textContent.replace(/¶/g, '').trim();
-        a.dataset.target = h.id;
-        li.appendChild(a);
-        if (h.tagName === 'H2') {
-          rootUl.appendChild(li);
-          currentH2Ul = null;
-        } else {
-          if (!currentH2Ul) {
-            currentH2Ul = document.createElement('ul');
-            var lastLi = rootUl.lastElementChild;
-            if (lastLi) lastLi.appendChild(currentH2Ul);
-            else rootUl.appendChild(currentH2Ul);
-          }
-          currentH2Ul.appendChild(li);
-        }
-      });
-      tocRoot.innerHTML = '';
-      var tocMarker = document.createElement('span');
-      tocMarker.className = 'toc-marker';
-      tocMarker.setAttribute('aria-hidden', 'true');
-      tocRoot.appendChild(tocMarker);
-      tocRoot.appendChild(rootUl);
-      tocRoot.classList.add('has-marker');
-      var moveTocMarker = makeSlider(tocRoot, tocMarker);
-      var tocCurrent = null;
-      var resettleToc = function () { if (tocCurrent) moveTocMarker(tocCurrent, false); };
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(resettleToc);
-      window.addEventListener('resize', resettleToc);
-
-      tocRoot.querySelectorAll('a').forEach(function (a) {
-        a.addEventListener('click', function () {
-          if (window.innerWidth <= 1200) closeToc();
-        });
-      });
-
-      // Scrollspy: the current chapter is the last heading whose top has
-      // passed the fold line. Computed on load, scroll, resize and hash
-      // change, so a heading that is already scrolled in still gets marked.
-      var links = tocRoot.querySelectorAll('a[data-target]');
-      var headingList = Array.prototype.slice.call(headings);
-      var spyCurrent = null;
-      var spyTicking = false;
-      function spy() {
-        spyTicking = false;
-        var line = 80 + Math.min(window.innerHeight * 0.3, 240);
-        var current = headingList[0];
-        for (var i = 0; i < headingList.length; i++) {
-          if (headingList[i].getBoundingClientRect().top <= line) current = headingList[i];
-          else break;
-        }
-        // At the very bottom, the last chapter wins even if its heading is
-        // still below the line.
-        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
-          current = headingList[headingList.length - 1];
-        }
-        if (current === spyCurrent) return;
-        spyCurrent = current;
-        var link = tocRoot.querySelector('a[data-target="' + current.id + '"]');
-        if (!link) return;
-        links.forEach(function (l) { l.classList.remove('active'); });
-        link.classList.add('active');
-        tocCurrent = link;
-        moveTocMarker(link, false);
-      }
-      function requestSpy() {
-        if (spyTicking) return;
-        spyTicking = true;
-        requestAnimationFrame(spy);
-      }
-      window.addEventListener('scroll', requestSpy, { passive: true });
-      window.addEventListener('resize', requestSpy);
-      window.addEventListener('hashchange', requestSpy);
-      window.addEventListener('load', requestSpy);
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(requestSpy);
-      spy();
-    }
-  }
-
-  // -------- Figures: standalone images get a rim and a numbered caption --------
-  var figureIndex = 0;
-  document.querySelectorAll('.content > p > img:only-child, .content > img').forEach(function (img) {
-    if (img.closest('figure, .doc-media, .lui-positioning-demo, a, .alert')) return;
-    var host = img.parentNode.tagName === 'P' ? img.parentNode : img;
-    figureIndex += 1;
-    var figure = document.createElement('figure');
-    figure.className = 'doc-figure';
-    var frame = document.createElement('div');
-    frame.className = 'doc-figure__frame brush';
-    host.parentNode.insertBefore(figure, host);
-    figure.appendChild(frame);
-    frame.appendChild(img);
-    if (host !== img) host.parentNode.removeChild(host);
-    var alt = (img.getAttribute('alt') || '').trim();
-    var caption = document.createElement('figcaption');
-    caption.innerHTML = '<b>fig ' + (figureIndex < 10 ? '0' : '') + figureIndex + '</b>' + (alt ? ' \u00b7 ' : '');
-    caption.appendChild(document.createTextNode(alt));
-    figure.appendChild(caption);
-  });
-
-  // -------- Code blocks: line numbers + copy button --------
-  function countCodeLines(codeText) {
-    if (!codeText) return 1;
-    var normalized = codeText.replace(/\r\n/g, '\n');
-    var lines = normalized.split('\n');
-    if (lines.length > 1 && lines[lines.length - 1] === '') lines.pop();
-    return Math.max(lines.length, 1);
-  }
-
-  function getCodeText(pre) {
-    var code = pre.querySelector('code');
-    return (code ? code.textContent : pre.textContent || '').replace(/\u00a0/g, ' ');
-  }
-
-  document.querySelectorAll('.content pre').forEach(function (pre) {
-    if (pre.dataset.enhanced === 'true') return;
-    pre.dataset.enhanced = 'true';
-
-    var text = getCodeText(pre);
-    var lineCount = countCodeLines(text);
-
-    var block = document.createElement('div');
-    block.className = 'code-block';
-
-    var toolbar = document.createElement('div');
-    toolbar.className = 'code-block__toolbar';
-
-    var lang = document.createElement('span');
-    lang.className = 'code-block__lang';
-    var codeEl = pre.querySelector('code');
-    var langMatch = ((codeEl && codeEl.className) || pre.className || '').match(/language-([a-z0-9_+-]+)/i);
-    var parentHl = pre.closest('[class*="language-"]');
-    if (!langMatch && parentHl) langMatch = parentHl.className.match(/language-([a-z0-9_+-]+)/i);
-    lang.textContent = langMatch ? langMatch[1] : 'code';
-    toolbar.appendChild(lang);
-
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'code-copy';
-    btn.setAttribute('aria-label', 'Copy code');
-    btn.textContent = 'Copy';
-    toolbar.appendChild(btn);
-
-    var inner = document.createElement('div');
-    inner.className = 'code-block__inner';
-
-    var gutter = document.createElement('div');
-    gutter.className = 'code-gutter';
-    gutter.setAttribute('aria-hidden', 'true');
-    var nums = [];
-    for (var i = 1; i <= lineCount; i++) nums.push('<span>' + i + '</span>');
-    gutter.innerHTML = nums.join('');
-
-    pre.parentNode.insertBefore(block, pre);
-    block.appendChild(toolbar);
-    block.appendChild(inner);
-    inner.appendChild(gutter);
-    inner.appendChild(pre);
-
-    btn.addEventListener('click', function () {
-      navigator.clipboard.writeText(text).then(function () {
-        btn.textContent = 'Copied';
-        window.setTimeout(function () { btn.textContent = 'Copy'; }, 1200);
-      }).catch(function () {
-        btn.textContent = 'Failed';
-        window.setTimeout(function () { btn.textContent = 'Copy'; }, 1200);
-      });
-    });
-  });
-
-  // -------- LUI positioning demo --------
-  var luiDemoPresets = {
-    1: {
-      xMode: 'left', xLeft: 12, xRight: 48,
-      yMode: 'center', yTop: -45, yBottom: 45,
-      note: 'Left anchored: offsets are measured from the parent left edge.'
-    },
-    2: {
-      xMode: 'right', xLeft: -60, xRight: -30,
-      yMode: 'center', yTop: -45, yBottom: 45,
-      note: 'Right anchored: negative offsets pull the child left from the parent right edge.'
-    },
-    3: {
-      xMode: 'center', xLeft: -15, xRight: 15,
-      yMode: 'center', yTop: -45, yBottom: 45,
-      note: 'Center anchored: matching offsets on either side keep the child centered.'
-    },
-    4: {
-      xMode: 'double', xLeft: 0, xRight: 0,
-      yMode: 'double', yTop: 0, yBottom: 0,
-      note: 'Double anchored: each edge follows the matching parent edge.'
-    },
-    5: {
-      xMode: 'double', xLeft: 2, xRight: -2,
-      yMode: 'double', yTop: 2, yBottom: -2,
-      note: 'Double anchored with margins: positive start offsets and negative end offsets inset the child.'
-    },
-    6: {
-      xMode: 'center', xLeft: -20, xRight: 10,
-      yMode: 'center', yTop: -45, yBottom: 45,
-      note: 'Center anchored with uneven offsets: the child is 5 units left of center.'
-    }
+  // At the top the header is part of the page's band. It gets its own surface
+  // once the page moves under it. Home adds the search field after its own is gone.
+  const bar = document.querySelector('.site-header');
+  const heroSearch = document.querySelector('.hero-search');
+  const settle = () => {
+    bar.classList.toggle('stuck', scrollY > 8);
+    if (heroSearch) document.body.classList.toggle('past', heroSearch.getBoundingClientRect().bottom < bar.offsetHeight);
   };
+  window.addEventListener('scroll', settle, { passive: true });
+  window.addEventListener('resize', settle);
+  settle();
 
-  function luiAnchorConfig(mode, firstAnchor, secondAnchor) {
-    var customAnchors = [
-      luiClamp(luiNumber(firstAnchor, 0), 0, 1),
-      luiClamp(luiNumber(secondAnchor, 1), 0, 1)
-    ];
-    if (mode === 'custom') {
-      return {
-        anchors: customAnchors,
-        args: [luiFormat(customAnchors[0]), luiFormat(customAnchors[1])]
-      };
-    }
-    if (mode === 'right' || mode === 'bottom') return { anchors: [1, 1], args: ['false', 'true'] };
-    if (mode === 'center') return { anchors: [0.5, 0.5], args: ['false', 'false'] };
-    if (mode === 'double') return { anchors: [0, 1], args: ['true', 'true'] };
-    return { anchors: [0, 0], args: ['true', 'false'] };
-  }
+  const sidebar = document.querySelector('#sidebar');
+  const sections = document.querySelector('#sections');
+  const drawer = document.querySelector('#drawer');
+  const menu = document.querySelector('#menu-toggle');
+  const hide = document.querySelector('#hide-sections');
+  const show = document.querySelector('#show-sections');
+  const compact = matchMedia('(width < 56rem)');
+  let collapsed = false;
+  try { collapsed = sessionStorage.getItem('bmt-hide-sections') === 'true'; } catch {}
 
-  function luiNumber(value, fallback) {
-    var parsed = parseFloat(value);
-    return isFinite(parsed) ? parsed : fallback;
-  }
-
-  function luiClamp(value, min, max) {
-    return Math.min(max, Math.max(min, value));
-  }
-
-  function luiFormat(value) {
-    var rounded = Math.round(value * 100) / 100;
-    return String(rounded).replace(/\.00$/, '');
-  }
-
-  function luiComputeAxis(parentStart, parentSize, mode, firstOffset, secondOffset, firstAnchor, secondAnchor) {
-    var config = luiAnchorConfig(mode, firstAnchor, secondAnchor);
-    var start = parentStart + (parentSize * config.anchors[0]) + firstOffset;
-    var end = parentStart + (parentSize * config.anchors[1]) + secondOffset;
-    return {
-      start: start,
-      end: end,
-      size: end - start,
-      anchors: config.anchors,
-      args: config.args
+  // The tree remembers what the reader opened and closed. The branch that holds
+  // the current page is always open.
+  let branches = {};
+  try { branches = JSON.parse(localStorage.getItem('bmt-wiki-tree')) || {}; } catch {}
+  document.querySelectorAll('.tree-row .disclosure, .topic .disclosure').forEach(button => {
+    const id = button.getAttribute('aria-controls');
+    const list = document.getElementById(id);
+    const set = open => {
+      list.hidden = !open;
+      button.setAttribute('aria-expanded', String(open));
     };
-  }
-
-  function luiSetMetric(demo, name, value) {
-    var el = demo.querySelector('[data-lui-metric="' + name + '"]');
-    if (el) el.textContent = typeof value === 'number' ? luiFormat(value) : value;
-  }
-
-  function luiControl(demo, name) {
-    return demo.querySelector('[data-lui-control="' + name + '"]');
-  }
-
-  function luiSetInput(demo, name, value) {
-    var input = luiControl(demo, name);
-    if (input) input.value = value;
-  }
-
-  function luiSetAnchorInputs(demo, axis, anchors, disabled) {
-    var first = luiControl(demo, axis + '-anchor-a');
-    var second = luiControl(demo, axis + '-anchor-b');
-    if (first) {
-      first.value = luiFormat(anchors[0]);
-      first.disabled = !!disabled;
-    }
-    if (second) {
-      second.value = luiFormat(anchors[1]);
-      second.disabled = !!disabled;
-    }
-  }
-
-  function luiSetMode(demo, axis, mode) {
-    demo.querySelectorAll('[data-lui-axis="' + axis + '"] [data-lui-mode]').forEach(function (button) {
-      var active = button.getAttribute('data-lui-mode') === mode;
-      button.classList.toggle('is-active', active);
-      button.setAttribute('aria-pressed', active ? 'true' : 'false');
+    set(!!list.querySelector('[aria-current]') || (branches[id] ?? button.getAttribute('aria-expanded') === 'true'));
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      set(list.hidden);
+      branches[id] = !list.hidden;
+      try { localStorage.setItem('bmt-wiki-tree', JSON.stringify(branches)); } catch {}
     });
-
-    if (mode !== 'custom') {
-      luiSetAnchorInputs(demo, axis, luiAnchorConfig(mode).anchors, true);
-    } else {
-      var first = luiControl(demo, axis + '-anchor-a');
-      var second = luiControl(demo, axis + '-anchor-b');
-      if (first) first.disabled = false;
-      if (second) second.disabled = false;
-    }
-  }
-
-  function luiPositionElement(el, left, top, width, height, rootWidth, rootHeight) {
-    if (!el) return;
-    el.style.left = (left / rootWidth * 100) + '%';
-    el.style.top = (top / rootHeight * 100) + '%';
-    el.style.width = (width / rootWidth * 100) + '%';
-    el.style.height = (height / rootHeight * 100) + '%';
-  }
-
-  function luiSetAnchorLines(demo, axis, anchors) {
-    var first = demo.querySelector('[data-lui-anchor-' + axis + '-a]');
-    var second = demo.querySelector('[data-lui-anchor-' + axis + '-b]');
-    var samePoint = Math.abs(anchors[0] - anchors[1]) < 0.0001;
-    var firstLabel = (axis === 'x' ? 'A ' : 'A ') + luiFormat(anchors[0]);
-    var secondLabel = (axis === 'x' ? 'B ' : 'B ') + luiFormat(anchors[1]);
-    if (first) {
-      first.style.display = '';
-      first.setAttribute('data-label', firstLabel);
-      first.classList.toggle('is-near-end', anchors[0] > 0.78);
-      if (axis === 'x') first.style.left = (anchors[0] * 100) + '%';
-      else first.style.top = (anchors[0] * 100) + '%';
-    }
-    if (second) {
-      second.style.display = samePoint ? 'none' : '';
-      second.setAttribute('data-label', secondLabel);
-      second.classList.toggle('is-near-end', anchors[1] > 0.78);
-      if (axis === 'x') second.style.left = (anchors[1] * 100) + '%';
-      else second.style.top = (anchors[1] * 100) + '%';
-    }
-  }
-
-  function luiReadState(demo) {
-    var parentLeft = luiNumber(luiControl(demo, 'parent-left').value, 340);
-    var parentTop = luiNumber(luiControl(demo, 'parent-top').value, 110);
-    var parentWidth = luiClamp(luiNumber(luiControl(demo, 'parent-width').value, 600), 40, 1280);
-    var parentHeight = luiClamp(luiNumber(luiControl(demo, 'parent-height').value, 400), 40, 720);
-    var xActive = demo.querySelector('[data-lui-axis="x"] .is-active');
-    var yActive = demo.querySelector('[data-lui-axis="y"] .is-active');
-
-    return {
-      parentLeft: parentLeft,
-      parentTop: parentTop,
-      parentWidth: parentWidth,
-      parentHeight: parentHeight,
-      xMode: xActive ? xActive.getAttribute('data-lui-mode') : 'left',
-      yMode: yActive ? yActive.getAttribute('data-lui-mode') : 'center',
-      xAnchorA: luiClamp(luiNumber(luiControl(demo, 'x-anchor-a').value, 0), 0, 1),
-      xAnchorB: luiClamp(luiNumber(luiControl(demo, 'x-anchor-b').value, 0), 0, 1),
-      yAnchorA: luiClamp(luiNumber(luiControl(demo, 'y-anchor-a').value, 0.5), 0, 1),
-      yAnchorB: luiClamp(luiNumber(luiControl(demo, 'y-anchor-b').value, 0.5), 0, 1),
-      xLeft: luiNumber(luiControl(demo, 'x-left').value, 12),
-      xRight: luiNumber(luiControl(demo, 'x-right').value, 48),
-      yTop: luiNumber(luiControl(demo, 'y-top').value, -45),
-      yBottom: luiNumber(luiControl(demo, 'y-bottom').value, 45)
-    };
-  }
-
-  function luiRenderDemo(demo, note) {
-    var rootWidth = 1280;
-    var rootHeight = 720;
-    var state = luiReadState(demo);
-    var parent = demo.querySelector('[data-lui-parent]');
-    var child = demo.querySelector('[data-lui-child]');
-    var x = luiComputeAxis(state.parentLeft, state.parentWidth, state.xMode, state.xLeft, state.xRight, state.xAnchorA, state.xAnchorB);
-    var y = luiComputeAxis(state.parentTop, state.parentHeight, state.yMode, state.yTop, state.yBottom, state.yAnchorA, state.yAnchorB);
-    var childWidth = Math.max(0, x.size);
-    var childHeight = Math.max(0, y.size);
-
-    luiPositionElement(parent, state.parentLeft, state.parentTop, state.parentWidth, state.parentHeight, rootWidth, rootHeight);
-
-    if (child) {
-      child.style.left = ((x.start - state.parentLeft) / state.parentWidth * 100) + '%';
-      child.style.top = ((y.start - state.parentTop) / state.parentHeight * 100) + '%';
-      child.style.width = (childWidth / state.parentWidth * 100) + '%';
-      child.style.height = (childHeight / state.parentHeight * 100) + '%';
-      child.classList.toggle('is-invalid', x.size <= 0 || y.size <= 0);
-      child.classList.toggle('is-compact', childWidth < 90 || childHeight < 32);
-    }
-
-    luiSetAnchorLines(demo, 'x', x.anchors);
-    luiSetAnchorLines(demo, 'y', y.anchors);
-
-    luiSetMetric(demo, 'left', x.start);
-    luiSetMetric(demo, 'right', x.end);
-    luiSetMetric(demo, 'top', y.start);
-    luiSetMetric(demo, 'bottom', y.end);
-    luiSetMetric(demo, 'width', x.size);
-    luiSetMetric(demo, 'height', y.size);
-    luiSetMetric(demo, 'x-anchors', luiFormat(x.anchors[0]) + ', ' + luiFormat(x.anchors[1]));
-    luiSetMetric(demo, 'y-anchors', luiFormat(y.anchors[0]) + ', ' + luiFormat(y.anchors[1]));
-
-    var xCall = 'setLeftRight(' + x.args[0] + ', ' + x.args[1] + ', ' + luiFormat(state.xLeft) + ', ' + luiFormat(state.xRight) + ')';
-    var yCall = 'setTopBottom(' + y.args[0] + ', ' + y.args[1] + ', ' + luiFormat(state.yTop) + ', ' + luiFormat(state.yBottom) + ')';
-    var xCallEl = demo.querySelector('[data-lui-call="x"]');
-    var yCallEl = demo.querySelector('[data-lui-call="y"]');
-    var formulaEl = demo.querySelector('[data-lui-formula]');
-    var summaryEl = demo.querySelector('[data-lui-summary]');
-
-    if (xCallEl) xCallEl.textContent = xCall;
-    if (yCallEl) yCallEl.textContent = yCall;
-    if (summaryEl) {
-      summaryEl.textContent = note || (state.xMode === 'custom' || state.yMode === 'custom'
-        ? 'Custom mode feeds numeric anchor values directly into the call.'
-        : 'Change the anchors or offsets to recalculate the child widget.');
-    }
-    if (formulaEl) {
-      formulaEl.textContent =
-        'Parent: left=' + luiFormat(state.parentLeft) + ', top=' + luiFormat(state.parentTop) + ', width=' + luiFormat(state.parentWidth) + ', height=' + luiFormat(state.parentHeight) + '\n' +
-        'Anchors: x=(' + luiFormat(x.anchors[0]) + ', ' + luiFormat(x.anchors[1]) + '), y=(' + luiFormat(y.anchors[0]) + ', ' + luiFormat(y.anchors[1]) + ')\n\n' +
-        'Left  = ' + luiFormat(state.parentLeft) + ' + (' + luiFormat(state.parentWidth) + ' * ' + luiFormat(x.anchors[0]) + ') + ' + luiFormat(state.xLeft) + ' = ' + luiFormat(x.start) + '\n' +
-        'Right = ' + luiFormat(state.parentLeft) + ' + (' + luiFormat(state.parentWidth) + ' * ' + luiFormat(x.anchors[1]) + ') + ' + luiFormat(state.xRight) + ' = ' + luiFormat(x.end) + '\n' +
-        'Width = ' + luiFormat(x.end) + ' - ' + luiFormat(x.start) + ' = ' + luiFormat(x.size) + '\n\n' +
-        'Top    = ' + luiFormat(state.parentTop) + ' + (' + luiFormat(state.parentHeight) + ' * ' + luiFormat(y.anchors[0]) + ') + ' + luiFormat(state.yTop) + ' = ' + luiFormat(y.start) + '\n' +
-        'Bottom = ' + luiFormat(state.parentTop) + ' + (' + luiFormat(state.parentHeight) + ' * ' + luiFormat(y.anchors[1]) + ') + ' + luiFormat(state.yBottom) + ' = ' + luiFormat(y.end) + '\n' +
-        'Height = ' + luiFormat(y.end) + ' - ' + luiFormat(y.start) + ' = ' + luiFormat(y.size);
-    }
-  }
-
-  function luiApplyPreset(demo, presetId) {
-    var preset = luiDemoPresets[presetId] || luiDemoPresets[1];
-    luiSetMode(demo, 'x', preset.xMode);
-    luiSetMode(demo, 'y', preset.yMode);
-    luiSetInput(demo, 'x-left', preset.xLeft);
-    luiSetInput(demo, 'x-right', preset.xRight);
-    luiSetInput(demo, 'y-top', preset.yTop);
-    luiSetInput(demo, 'y-bottom', preset.yBottom);
-
-    demo.querySelectorAll('[data-lui-preset]').forEach(function (button) {
-      var active = button.getAttribute('data-lui-preset') === String(presetId);
-      button.classList.toggle('is-active', active);
-      button.setAttribute('aria-pressed', active ? 'true' : 'false');
-    });
-
-    luiRenderDemo(demo, preset.note);
-  }
-
-  document.querySelectorAll('[data-lui-positioning-demo]').forEach(function (demo) {
-    demo.querySelectorAll('[data-lui-axis] [data-lui-mode]').forEach(function (button) {
-      button.addEventListener('click', function () {
-        var group = button.closest('[data-lui-axis]');
-        luiSetMode(demo, group.getAttribute('data-lui-axis'), button.getAttribute('data-lui-mode'));
-        demo.querySelectorAll('[data-lui-preset]').forEach(function (presetButton) {
-          presetButton.classList.remove('is-active');
-          presetButton.setAttribute('aria-pressed', 'false');
-        });
-        luiRenderDemo(demo);
-      });
-    });
-
-    demo.querySelectorAll('[data-lui-control]').forEach(function (input) {
-      input.addEventListener('input', function () {
-        demo.querySelectorAll('[data-lui-preset]').forEach(function (presetButton) {
-          presetButton.classList.remove('is-active');
-          presetButton.setAttribute('aria-pressed', 'false');
-        });
-        luiRenderDemo(demo);
-      });
-    });
-
-    demo.querySelectorAll('[data-lui-preset]').forEach(function (button) {
-      button.addEventListener('click', function () {
-        luiApplyPreset(demo, button.getAttribute('data-lui-preset'));
-      });
-    });
-
-    luiApplyPreset(demo, 1);
   });
 
-  // -------- Scroll-to-top button --------
-  var st = document.getElementById('scrolltop');
-  if (st) {
-    window.addEventListener('scroll', function () {
-      if (window.scrollY > 240) st.classList.add('visible');
-      else st.classList.remove('visible');
-    });
-    st.addEventListener('click', function () {
-      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
-    });
-  }
-
-  // -------- Keep floating controls clear of footer content --------
-  var footer = document.querySelector('.site-footer');
-  function updateFloatingControlPositions() {
-    var overlap = 0;
-    if (footer) {
-      var rect = footer.getBoundingClientRect();
-      overlap = Math.max(0, window.innerHeight - rect.top);
-    }
-
-    var isNarrow = window.innerWidth <= 1200;
-    var hasTocFab = !!(tocToggle && window.getComputedStyle(tocToggle).display !== 'none');
-    var extra = overlap > 0 ? overlap + 12 : 0;
-
-    if (tocToggle) {
-      var tocBase = isNarrow ? 14 : 16;
-      tocToggle.style.bottom = (tocBase + extra) + 'px';
-    }
-
-    if (st) {
-      var stBase = hasTocFab ? ((isNarrow ? 14 : 16) + 56) : (isNarrow ? 14 : 24);
-      st.style.bottom = (stBase + extra) + 'px';
+  function reveal(scroller) {
+    const link = sidebar.querySelector('[aria-current]');
+    // The general links sit last. Following them would open the list half way down.
+    if (!link || !scroller.clientHeight || link.closest('.tree-general')) return;
+    const top = link.getBoundingClientRect().top - scroller.getBoundingClientRect().top;
+    if (top < 0 || top + link.offsetHeight > scroller.clientHeight) {
+      scroller.scrollTop += top - scroller.clientHeight / 2;
     }
   }
 
-  updateFloatingControlPositions();
-  window.addEventListener('scroll', updateFloatingControlPositions, { passive: true });
-  window.addEventListener('resize', updateFloatingControlPositions);
+  function mount() {
+    if (drawer.open) drawer.close();
+    const sheet = compact.matches || !show;
+    (sheet ? document.querySelector('#drawer-sections') : sections).append(sidebar);
+    // Home lists every guide itself, so a wide window needs no menu there.
+    menu.hidden = !compact.matches;
+    hide.hidden = sheet;
+    if (show) show.hidden = sheet || !collapsed;
+    document.body.classList.toggle('collapsed', !sheet && collapsed);
+    if (!sheet && !collapsed) reveal(sections);
+  }
 
-  // -------- GitHub stars --------
-  var ghStars = document.getElementById('gh-stars');
+  function setCollapsed(value) {
+    collapsed = value;
+    try { sessionStorage.setItem('bmt-hide-sections', String(value)); } catch {}
+    mount();
+    (value ? show : hide).focus({ preventScroll: true });
+  }
 
-  if (ghStars) {
-    var cacheKey = 'codmods-gh-stars-v2';
-    var cacheTtlMs = 6 * 60 * 60 * 1000;
-    var now = Date.now();
-    var cache = null;
+  hide.addEventListener('click', () => setCollapsed(true));
+  show?.addEventListener('click', () => setCollapsed(false));
+  compact.addEventListener('change', mount);
+  mount();
+  document.querySelector('.fallback-menu').remove();
 
-    try {
-      cache = JSON.parse(localStorage.getItem(cacheKey) || 'null');
-    } catch (e) {
-      cache = null;
+  // Native modal dialogs handle Escape and inertness. Save the invoker even on
+  // browsers where pointer activation doesn't move focus to a button.
+  document.querySelectorAll('dialog').forEach(dialog => {
+    let invoker, position;
+    dialog.addEventListener('wiki-open', event => {
+      invoker = event.detail;
+      position = scrollY;
+      dialog.showModal();
+    });
+    dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => {
+      if (event.target !== dialog) return;
+      const box = dialog.getBoundingClientRect();
+      if (event.clientX < box.left || event.clientX > box.right ||
+          event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      if (dialog.open || document.querySelector('dialog[open]')) return;
+      invoker?.focus({ preventScroll: true });
+      if (position != null && document.visibilityState === 'visible') window.scrollTo(0, position);
+    });
+  });
+  menu.addEventListener('click', () => {
+    drawer.dispatchEvent(new CustomEvent('wiki-open', { detail: menu }));
+    reveal(drawer.querySelector('.drawer-body'));
+  });
+  drawer.addEventListener('click', event => {
+    if (event.target.closest('a')) drawer.close();
+  });
+
+  const backTop = document.querySelector('.flush .back-top');
+  if (backTop) {
+    const updateBackTop = () => {
+      // Measure without the link so its own visibility cannot change the threshold.
+      const extra = backTop.hidden ? 0 : backTop.offsetHeight + parseFloat(getComputedStyle(backTop).marginTop);
+      backTop.hidden = document.documentElement.scrollHeight - extra < innerHeight * 1.5;
+    };
+    // The link itself affects body height. Write outside the observer delivery cycle.
+    new ResizeObserver(() => requestAnimationFrame(updateBackTop)).observe(document.body);
+    window.addEventListener('resize', updateBackTop);
+  }
+
+  // Home: the pipeline blueprint lights the deck under the pointer or focus.
+  const plate = document.querySelector('.blueprint');
+  if (plate) {
+    const activate = part => {
+      plate.dataset.active = part || '';
+      plate.querySelectorAll('.stage').forEach(stage => stage.classList.toggle('lit', !!part && stage.dataset.part === part));
+    };
+    plate.addEventListener('pointerover', event => activate(event.target.closest('[data-part]')?.dataset.part));
+    plate.addEventListener('pointerleave', () => activate(''));
+    plate.addEventListener('focusin', event => activate(event.target.dataset.part));
+    plate.addEventListener('focusout', () => activate(''));
+    plate.querySelectorAll('.part').forEach(part => part.addEventListener('click', () => {
+      plate.querySelector('.stage-' + part.dataset.part)?.click();
+    }));
+  }
+
+  // Directories: filter the static rows, and show a pipeline stage from ?stage=N.
+  const catalog = document.querySelector('.catalog');
+  const filters = document.querySelector('.filters');
+  if (catalog && filters) {
+    const field = filters.querySelector('input');
+    const count = filters.querySelector('[role="status"]');
+    const nothing = document.querySelector('.nothing');
+    const rows = [...catalog.querySelectorAll('.entry')];
+
+    const stages = JSON.parse(document.querySelector('#stages')?.textContent || '[]');
+    const choice = new URLSearchParams(location.search).get('stage');
+    const stage = choice != null && /^\d+$/.test(choice) ? stages[Number(choice)] : null;
+    if (stage) {
+      const head = document.querySelector('.page-head');
+      head.querySelector('h1').textContent = stage.name;
+      head.querySelector('p').textContent = stage.caption;
+      const current = head.querySelector('.breadcrumbs [aria-current]');
+      const all = document.querySelector('.switches [data-all]');
+      const crumb = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = all.href;
+      link.textContent = 'All guides';
+      crumb.append(link);
+      current.before(crumb);
+      current.textContent = stage.name;
+      all.hidden = false;
+      // The page opens on the floor that was clicked.
+      const floor = document.querySelector('.intro-art');
+      if (floor) {
+        floor.dataset.floor = choice;
+        floor.setAttribute('viewBox', floor.dataset.views.split('|')[Number(choice)]);
+      }
+      document.title = stage.name + ' · ' + document.title;
     }
 
-    var cached = cache && typeof cache.stars === 'number';
-    if (cached) ghStars.textContent = String(cache.stars);
+    const update = () => {
+      const words = field.value.toLowerCase().split(/\s+/).filter(Boolean);
+      const hits = rows.filter(row => (!stage || stage.guides.includes(row.dataset.key))
+        && words.every(word => row.dataset.filter.includes(word)));
+      // Keep a parent guide in view above a child that matches.
+      for (const item of catalog.querySelectorAll('.shelf, .shelf li')) item.hidden = !hits.some(row => item.contains(row));
+      count.textContent = hits.length + (hits.length === 1 ? ' guide' : ' guides');
+      nothing.hidden = hits.length > 0;
+    };
+    field.addEventListener('input', update);
+    nothing.querySelector('button').addEventListener('click', () => {
+      field.value = '';
+      update();
+      field.focus();
+    });
+    update();
+  }
 
-    if (!(cached && typeof cache.ts === 'number' && (now - cache.ts) < cacheTtlMs)) {
-      var url = 'https://api.github.com/repos/{{ site.github_user }}/{{ site.github_repo }}';
-      fetch(url, { headers: { 'Accept': 'application/vnd.github.v3+json' } })
-        .then(function (r) {
-          if (!r.ok) throw new Error('github-api-' + r.status);
-          return r.json();
-        })
-        .then(function (r) {
-          var stars = Number(r && r.stargazers_count);
-          if (!Number.isFinite(stars)) throw new Error('github-invalid-data');
-          ghStars.textContent = String(stars);
-          try {
-            localStorage.setItem(cacheKey, JSON.stringify({ stars: stars, ts: now }));
-          } catch (e) {
-            // Ignore storage quota/privacy mode errors.
-          }
-        })
-        .catch(function () {
-          if (!cached) ghStars.textContent = '\u2014';
-        });
+  // Home: offer the guide this browser was last part way through (reader.js).
+  const resume = document.querySelector('#resume');
+  if (resume) {
+    let place;
+    try { place = JSON.parse(localStorage.getItem('bmt-wiki-place')); } catch {}
+    const known = place && [...document.querySelectorAll('.subject li > a')].some(link => link.pathname === place.path);
+    if (known) {
+      resume.href = place.path + (place.id ? '#' + encodeURIComponent(place.id) : '');
+      resume.querySelector('b').textContent = place.title;
+      resume.querySelector('span').textContent = place.section || '';
+      resume.hidden = false;
+      resume.previousElementSibling.classList.add('sr-only');
     }
+  }
+
+  const feedback = document.querySelector('.feedback');
+  if (feedback) {
+    feedback.querySelector('[role="group"]').hidden = false;
+    const answers = feedback.querySelectorAll('button');
+    answers.forEach(button => button.addEventListener('click', () => {
+      answers.forEach(answer => answer.setAttribute('aria-pressed', String(answer === button)));
+      feedback.querySelector('[role="status"]').textContent = 'Your answer stays on this page.';
+    }));
   }
 })();

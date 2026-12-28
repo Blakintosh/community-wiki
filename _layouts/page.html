@@ -1,42 +1,105 @@
 ---
 layout: default
 ---
-{% if page.collection == 'docs' %}
-  {% comment %} Doc header: mono designator, Sora 600 title, lead, chips, meta line. {% endcomment %}
-  {% assign parts = page.url | split: '/' %}
-  {% assign slug = parts | last %}
-  {% assign parent_i = parts.size | minus: 2 %}
-  {% assign parent = parts[parent_i] %}
-  {% if page.section %}{% assign designator = page.section | replace: '_', ' ' %}{% elsif parent and parent != 'docs' %}{% assign designator = parent | replace: '-', ' ' | replace: '_', ' ' %}{% else %}{% assign designator = 'docs' %}{% endif %}
-  {% assign words = content | strip_html | number_of_words %}
-  {% assign minutes = words | divided_by: 200 | at_least: 1 %}
-  <header class="doc-header">
-    <div class="doc-header__designator">{{ designator }} · {{ slug }}</div>
-    <h1 class="doc-header__title">{{ page.title }}</h1>
-    {% if page.description %}<p class="doc-header__lead">{{ page.description }}</p>{% endif %}
-    {% include tags.html %}
-    <div class="doc-header__meta">
-      {% if page.authors %}<span>by <b>{{ page.authors | join: ', ' }}</b></span><span>·</span>{% endif %}
-      <span>{{ minutes }} min read</span>
-      {% if page.badges %}{% for badge in page.badges %}<span>·</span><span class="badge badge-{{ badge.type }}">{{ badge.tag }}</span>{% endfor %}{% endif %}
-    </div>
-  </header>
-  {% if page.tutorial_landing == true %}{% include tutorial_banner.html %}{% endif %}
-{% elsif page.show_title != false %}
-  <header class="doc-header">
-    <div class="doc-header__designator">wiki · {{ page.url | split: '/' | last | default: 'page' }}</div>
-    <h1 class="doc-header__title">{{ page.title }}</h1>
-    {% if page.description %}<p class="doc-header__lead">{{ page.description }}</p>{% endif %}
-    {% include tags.html %}
-    {% if page.badges or page.date %}
-    <div class="doc-header__meta">
-      {% if page.date %}<span>{{ page.date | date: "%B %d, %Y" }}</span>{% endif %}
-      {% if page.badges %}{% for badge in page.badges %}<span class="badge badge-{{ badge.type }}">{{ badge.tag }}</span>{% endfor %}{% endif %}
-    </div>
+{% assign body = content | strip %}
+{% assign title_id = page.title_id %}
+{% unless page.flush or page.show_title == false %}
+  {% comment %}Only consume Kramdown's exact opening title. Preserve ambiguous or later headings.{% endcomment %}
+  {% assign start = body | slice: 0, 8 %}
+  {% if start == '<h1 id="' and body contains '</h1>' %}
+    {% assign opening = body | split: '</h1>' | first %}
+    {% assign original_id = opening | split: '"' | shift | first %}
+    {% capture tag %}<h1 id="{{ original_id }}">{% endcapture %}
+    {% assign first_tag = opening | slice: 0, tag.size %}
+    {% assign text = opening | strip_html | strip | split: ' ' | join: ' ' | downcase %}
+    {% assign expected = page.title | escape_once | strip | split: ' ' | join: ' ' | downcase %}
+    {% if first_tag == tag and text == expected %}
+      {% assign title_id = original_id %}
+      {% assign duplicate = opening | append: '</h1>' %}
+      {% assign body = body | remove_first: duplicate | strip %}
     {% endif %}
+  {% endif %}
+  {% comment %}Place rendered Kramdown headings below the page title. Track the
+     source levels on the current branch so skipped levels become siblings at
+     the correct depth. Leave attributes, fragments and escaped code intact.{% endcomment %}
+  {%- assign parts = body | split: '<h' -%}
+  {%- assign branch = '' -%}
+  {%- capture body -%}
+    {%- for part in parts -%}
+      {%- if forloop.first -%}{{ part }}{% continue %}{%- endif -%}
+      {%- assign level = part | slice: 0, 1 | plus: 0 -%}
+      {%- assign delimiter = part | slice: 1, 1 -%}
+      {%- capture closing -%}</h{{ level }}>{%- endcapture -%}
+      {%- if level > 0 and level <= 6 and part contains closing -%}
+        {%- if delimiter == ' ' or delimiter == '>' -%}
+          {%- for depth in (level..6) -%}
+            {%- assign branch = branch | remove: depth -%}
+          {%- endfor -%}
+          {%- assign branch = branch | append: level -%}
+          {%- assign target = branch.size | plus: 1 | at_most: 6 -%}
+          {%- capture replacement -%}</h{{ target }}>{%- endcapture -%}
+          <h{{ target }}{{ part | remove_first: level | replace_first: closing, replacement }}
+          {%- continue -%}
+        {%- endif -%}
+      {%- endif -%}
+      <h{{ part }}
+    {%- endfor -%}
+  {%- endcapture -%}
+{% endunless %}
+{% unless page.show_title == false %}
+  {% assign words = body | strip_html | number_of_words %}
+  {% capture page_key %}{% include guide-key.html url=page.url %}{% endcapture %}
+  {% assign page_topic = nil %}
+  {% if page.collection == 'docs' %}
+    {% capture page_topic_slug %}{% include guide-topic.html key=page_key %}{% endcapture %}
+    {% assign page_topic = site.data.manual.topics | where: 'slug', page_topic_slug | first %}
+  {% endif %}
+  <header class="doc-header">
+    <h1{% if title_id %} id="{{ title_id | escape }}"{% endif %}>{{ page.title | escape }}</h1>
+    {% if page_topic %}
+      {% capture lead %}{% include guide-summary.html key=page_key doc=page %}{% endcapture %}
+    {% else %}
+      {% assign lead = page.description %}
+    {% endif %}
+    {% if lead != empty and lead %}<p>{{ lead | escape }}</p>{% endif %}
+    <div class="meta">
+      {% if page.collection == 'docs' and words > 0 %}<span>{% include glyph.html name='clock' px=15 %}{{ words | divided_by: 200 | at_least: 1 }} min read</span>
+      {% elsif page.date %}<time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %d, %Y" }}</time>{% endif %}
+      {% if page.last_modified_at %}<time datetime="{{ page.last_modified_at | date_to_xmlschema }}">Updated {{ page.last_modified_at | date: "%-d %b %Y" }}</time>{% endif %}
+      {% if page.authors %}<span>By {{ page.authors | join: ', ' | escape }}</span>{% endif %}
+      {% for badge in page.badges %}<span class="badge badge-{{ badge.type | escape }}">{{ badge.tag | escape }}</span>{% endfor %}
+    </div>
   </header>
+  <!--/intro-->
+{% endunless %}
+{% if page.flush or page.search_view %}
+  {{ content }}
 {% else %}
-  {% include tags.html %}
+  <div id="inline-outline"></div>
+  {% if page.tutorial_landing %}{% include tutorial_banner.html %}{% endif %}
+  {% comment %}Keep the authored media in place. Imgur can return a regional block
+     graphic even on HTTP 200, so the local download must always be available,
+     including without JavaScript. Match the source independently of alt and size.{% endcomment %}
+  {% assign remote = 'https://i.imgur.com/oZc4yP6.jpg' %}
+  {% capture source %}src="{{ remote }}"{% endcapture %}
+  {% if body contains source %}
+    {% assign image_end = body | split: source | last | split: '>' | first %}
+    {% assign suffix = source | append: image_end | append: '>' %}
+    {% capture example %}{{ suffix }}<span class="media-fallback"><a href="{{ remote }}">View on Imgur</a> · <a href="{{ '/assets/files/sounds/ambient_rooms_example_map.zip' | relative_url }}">Download the example map (ZIP)</a></span>{% endcapture %}
+    {% assign body = body | replace_first: suffix, example %}
+  {% endif %}
+  {% assign diagram = '/assets/img/software/alchemist/alchemist-ui-description.png' %}
+  {% if body contains diagram %}
+    {% capture src %}src="{{ diagram }}"{% endcapture %}
+    {% capture labeled %}alt="Alchemist interface and button descriptions" {{ src }}{% endcapture %}
+    {% assign resolved = diagram | relative_url %}
+    {% assign body = body | replace_first: src, labeled | replace: diagram, resolved %}
+  {% endif %}
+  {% if body == empty and page_topic %}
+    {% assign parent_key = page_key | split: '/' | pop | join: '/' %}
+    {% capture parent_href %}{% include guide-url.html key=parent_key %}{% endcapture %}
+    {% assign parent_doc = site.docs | where: 'url', parent_href | first %}
+    {% if parent_doc %}{% capture body %}<div role="note" class="alert alert-info"><div class="alert-heading">Summary only</div>This page only has a summary. See <a href="{{ parent_href }}">{{ parent_doc.title | escape }}</a> for the main guide.</div>{% endcapture %}{% endif %}
+  {% endif %}
+  <div class="doc-prose"{% if page.show_outline == false %} data-no-outline{% endif %}>{{ body }}</div>
 {% endif %}
-
-{{ content }}

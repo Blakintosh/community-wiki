@@ -1,7 +1,7 @@
 # Sidebar navigation tree (grouped). Each group has a title, optional URL,
-# and a list of links. Links may have nested `children`.
+# and a list of links. Keep the topics in the same order as _data/manual.yml. Links may have nested `children`.
 
-- title: Mod Tools Launcher
+- title: Launcher
   url: docs/launcher
   links:
     - title: Asset Property Editor
@@ -10,6 +10,30 @@
     - title: Radiant
       url: docs/launcher/radiant
       description: Level design and asset placement tool.
+
+- title: Mapping
+  url: docs/mapping
+  links:
+    - title: Painting Volume Decals
+      url: docs/mapping/painting-volume-decals
+      description: Paint volume decals in Radiant for better material blending.
+    - title: Isolated zones
+      url: docs/mapping/isolated-zones
+      description: Zones where zombies only spawn while a player is inside.
+    - title: Splitting large zones
+      url: docs/mapping/split-zones
+      description: Split one large area into adjacent zones to keep spawning close.
+
+- title: Asset Types
+  url: docs/asset-types
+  links:
+    - title: Destructibles
+      url: docs/asset-types/destructibles
+      description: Destructible walls, vehicles and scripted set pieces.
+    - title: Weapon Attachments
+      url: docs/asset-types/weapon-attachments
+      description: Set up attachment assets and attachment unique assets for a weapon port.
+
 - title: Sounds
   url: docs/sounds
   links:
@@ -23,29 +47,6 @@
       url: docs/sounds/music-states
       description: Set up .mus files, aliases, and script-triggered music states.
 
-- title: Asset Types
-  url: docs/asset-types
-  links:
-    - title: Destructibles
-      url: docs/asset-types/destructibles
-      description: Destructible walls, vehicles and scripted set pieces.
-    - title: Weapon Attachments
-      url: docs/asset-types/weapon-attachments
-      description: Set up attachment assets and attachment unique assets for a weapon port.
-
-- title: Mapping
-  url: docs/mapping
-  links:
-    - title: Painting Volume Decals
-      url: docs/mapping/painting-volume-decals
-      description: Paint volume decals in Radiant for better material blending.
-    - title: Isolated Zones
-      url: docs/mapping/isolated-zones
-      description: Zones where zombies only spawn while a player is inside.
-    - title: Splitting Large Zones
-      url: docs/mapping/split-zones
-      description: Split one large area into adjacent zones to keep spawning close.
-
 - title: LUI
   url: docs/lui
   links:
@@ -57,12 +58,12 @@
       description: Setting up Lua files in your map
     - title: Creating widgets
       url: docs/lui/3-creating-and-adding-custom-hud-widgets
-      description: Setting up Lua files in your map
+      description: Creating and adding custom HUD widgets.
     - title: Positioning
       url: docs/lui/positioning
       description: Anchors, offsets, and parent-relative widget placement.
 
-- title: Tools
+- title: Software
   url: docs/software
   links:
     - title: Alchemist

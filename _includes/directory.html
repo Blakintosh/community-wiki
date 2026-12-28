@@ -1,0 +1,8 @@
+<div{% if page.flush %} id="TableOfContents"{% endif %} class="topics{% if include.summary %} summary{% endif %}">
+  {% for topic in site.data.toc %}
+    {% assign prefix = topic.url | slice: 0, 5 %}
+    {% if prefix == 'docs/' %}
+      {% include topic-list.html topic=topic summary=include.summary %}
+    {% endif %}
+  {% endfor %}
+</div>

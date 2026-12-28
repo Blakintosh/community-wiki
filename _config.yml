@@ -48,8 +48,7 @@ feedback: true
 # google-analytics: UA-XXXXXXXXXX
 logo_pixels: 34
 
-# Theme accent (used by ::scrollbar / scroll-to-top fallback) — main palette lives in assets/css/main.css
-color: "#111317"
+color: "#222226"
 
 # Build settings
 markdown: kramdown
@@ -61,7 +60,7 @@ tag_color: secondary # primary, info, success, warning, danger, secondary
 
 permalink: /:year/:title/
 markdown: kramdown
-exclude: [_site, CHANGELOG.md, LICENSE, README.md, vendor]
+exclude: [_site, CHANGELOG.md, LICENSE, README.md, vendor, jekyll.err, jekyll.out]
 
 # Collections
 collections:
@@ -90,4 +89,4 @@ defaults:
       layout: "post"
 
 # Extras
-default_embed_thumb: "/assets/img/logo_big.png"
+default_embed_thumb: "/assets/img/og.png"

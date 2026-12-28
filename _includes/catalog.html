@@ -1,0 +1,55 @@
+{%- comment -%}Section directory: one topic (include.topic) or every guide. The
+   rows are static; main.js adds the filter and the ?stage= pipeline views.{%- endcomment -%}
+{%- assign manual = site.data.manual -%}
+{%- assign subject = nil -%}
+{%- if include.topic -%}{%- assign subject = manual.topics | where: 'slug', include.topic | first -%}{%- endif -%}
+  <header class="page-head">
+    {%- if subject -%}{%- assign crumb = subject.name -%}{%- else -%}{%- assign crumb = 'All guides' -%}{%- endif -%}
+    {% include breadcrumbs.html current=include.current label=crumb %}
+    <h1>{% if subject %}{{ subject.name | escape }}{% else %}All guides{% endif %}</h1>
+    <p>{% if subject %}{{ subject.summary | escape }}{% else %}Explore the manual by topic or filter the list.{% endif %}</p>
+  </header>
+<!--/intro-->
+<div class="landing" id="TableOfContents">
+  {%- unless subject %}
+  <div class="filters">
+    <label>{% include glyph.html name='search' px=18 %}<input type="search" aria-label="Filter guides" placeholder="Filter by title, topic or tag" autocomplete="off"></label>
+    <span role="status"></span>
+  </div>
+  {%- endunless %}
+  <nav class="switches" aria-label="Topics">
+    <a href="{{ '/docs/' | relative_url }}"{% unless subject %} data-all hidden{% endunless %}>All guides</a>
+    {%- for topic in manual.topics %}
+    {%- assign switch_key = 'docs/' | append: topic.slug %}
+    <a href="{% include guide-url.html key=switch_key %}"{% if subject and topic.slug == subject.slug %} aria-current="page"{% endif %}>{{ topic.name | escape }}</a>
+    {%- endfor %}
+  </nav>
+  <div class="catalog">
+    {%- for topic in manual.topics %}
+    {%- if subject and topic.slug != subject.slug -%}{%- continue -%}{%- endif -%}
+    {%- assign topic_url = 'docs/' | append: topic.slug -%}
+    {%- assign topic_group = site.data.toc | where: 'url', topic_url | first %}
+    <section class="shelf"{% unless subject %} aria-labelledby="section-{{ topic.slug }}"{% else %} aria-label="Guides"{% endunless %}>
+      {%- unless subject %}
+      <h2 id="section-{{ topic.slug }}"><a href="{% include guide-url.html key=topic_url %}">{% include glyph.html d=topic.icon px=20 %}{{ topic.name | escape }}</a></h2>
+      {%- endunless %}
+      <ul>
+        {%- for guide in topic_group.links %}
+        <li>{% include guide-row.html key=guide.url topic=topic %}
+          {%- if guide.children %}
+          <ul id="children-{{ guide.url | slugify }}">
+            {%- for child in guide.children %}
+            <li>{% include guide-row.html key=child.url topic=topic %}</li>
+            {%- endfor %}
+          </ul>
+          {%- endif %}</li>
+        {%- endfor %}
+      </ul>
+    </section>
+    {%- endfor %}
+  </div>
+  {%- unless subject %}
+  <p class="nothing" hidden>No guides match this filter. <button type="button">Clear filter</button></p>
+  <script type="application/json" id="stages">{{ manual.stages | jsonify }}</script>
+  {%- endunless %}
+</div>

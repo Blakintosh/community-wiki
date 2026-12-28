@@ -1,5 +1,6 @@
 ---
 layout: page
+search_summary_only: true
 title: News Archive
 permalink: /archive/
 description: Every news post, by year.
@@ -25,3 +26,5 @@ description: Every news post, by year.
 {% endif %}
 {% endif %}
 {% endfor %}
+
+{% if site.posts.size == 0 %}No news posts have been published yet. [Subscribe to RSS]({{ "/feed.xml" | relative_url }}) for updates.{% endif %}

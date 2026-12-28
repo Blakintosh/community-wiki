@@ -1,0 +1,13 @@
+<dialog id="image-viewer" aria-labelledby="image-name">
+  <div class="image-bar">
+    <strong id="image-name"></strong>
+    <button class="square" data-close aria-label="Close image" autofocus>{% include icon.html name="close" %}</button>
+  </div>
+  <div id="image-stage" tabindex="0" role="region" aria-label="Enlarged image"></div>
+  <div class="image-bar">
+    <button type="button" data-step="-1" aria-label="Previous image">←</button>
+    <span class="mono" id="image-count" aria-live="polite"></span>
+    <button type="button" data-step="1" aria-label="Next image">→</button>
+    <button type="button" id="image-size" aria-pressed="false">Actual size</button>
+  </div>
+</dialog>

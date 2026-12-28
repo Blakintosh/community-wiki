@@ -1,0 +1,24 @@
+<nav aria-label="Breadcrumb">
+  <ol class="breadcrumbs">
+    <li><a href="{{ '/' | relative_url }}">Wiki</a></li>
+    {% assign parts = include.current | split: '/' %}
+    {% assign prefix = '' %}
+    {% for part in parts %}
+      {% if forloop.last %}{% break %}{% endif %}
+      {% assign prefix = prefix | append: part %}
+      {% capture ancestor %}{% include guide-url.html key=prefix %}{% endcapture %}
+      {% if ancestor != empty %}
+        {% assign label = nil %}
+        {% if prefix == 'docs' %}{% assign label = 'All guides' %}{% endif %}
+        {% for topic in site.data.toc %}
+          {% if topic.url == prefix %}{% assign label = topic.title %}{% endif %}
+          {% for item in topic.links %}{% if item.url == prefix %}{% assign label = item.title %}{% endif %}{% endfor %}
+        {% endfor %}
+        {% unless label %}{% assign parent_page = site.docs | where: 'url', ancestor | first %}{% assign label = parent_page.title %}{% endunless %}
+        {% if label %}<li><a href="{{ ancestor }}">{{ label | escape }}</a></li>{% endif %}
+      {% endif %}
+      {% assign prefix = prefix | append: '/' %}
+    {% endfor %}
+    <li aria-current="page">{{ include.label | default: page.title | escape }}</li>
+  </ol>
+</nav>

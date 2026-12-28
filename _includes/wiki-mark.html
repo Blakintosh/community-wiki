@@ -1,0 +1,13 @@
+{%- comment -%}The wiki's book. Like the M, it opens into a triangle mesh while its link is hovered.{%- endcomment -%}
+{%- assign mesh = 'M4.5 10.25 14.5 7|M4.5 10.25 14.5 15.25|M4.5 18.5 14.5 15.25|M0 14 2.5 11|M0 14 2.5 20.5|M0 22 2.5 20.5|M2.5 20.5 8 26|M8 26 16 27.25|M27.5 10.25 17.5 7|M27.5 10.25 17.5 15.25|M27.5 18.5 17.5 15.25|M32 14 29.5 11|M32 14 29.5 20.5|M32 22 29.5 20.5|M29.5 20.5 24 26|M24 26 16 27.25' | split: '|' -%}
+<svg class="wiki-mark wire" viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">
+  <clipPath id="book-clip"><path d="M4.5 2 14.5 7V23.5L4.5 18.5ZM27.5 2 17.5 7V23.5L27.5 18.5ZM0 6H2.5V20.5L16 27.25 29.5 20.5V6H32V22L16 30 0 22Z"/></clipPath>
+  <path class="solid" stroke="none" fill="currentColor" d="M4.5 2 14.5 7V23.5L4.5 18.5ZM27.5 2 17.5 7V23.5L27.5 18.5ZM0 6H2.5V20.5L16 27.25 29.5 20.5V6H32V22L16 30 0 22Z"/>
+  <g clip-path="url(#book-clip)">
+    <path class="facets" stroke="none" fill="currentColor" d="M4.5 2 14.5 7 4.5 10.25ZM4.5 10.25 14.5 15.25 4.5 18.5ZM0 14 2.5 20.5 0 22ZM8 26 16 27.25 16 30ZM27.5 2 17.5 7 27.5 10.25ZM27.5 10.25 17.5 15.25 27.5 18.5ZM32 14 29.5 20.5 32 22ZM24 26 16 27.25 16 30Z"/>
+    {%- for edge in mesh %}
+    <path class="edge" pathLength="1" style="--step:{{ forloop.index0 }}" d="{{ edge }}"/>
+    {%- endfor %}
+    <path class="outline" d="M4.5 2 14.5 7V23.5L4.5 18.5ZM27.5 2 17.5 7V23.5L27.5 18.5ZM0 6H2.5V20.5L16 27.25 29.5 20.5V6H32V22L16 30 0 22Z"/>
+  </g>
+</svg>

@@ -1,0 +1,10 @@
+{%- comment -%}The four-deck orthographic cutaway of the modding pipeline. The plate
+   is pre-drawn (blueprint-plate.svg); each deck opens /docs/?stage=N.{%- endcomment -%}
+<nav class="blueprint" aria-label="Modding pipeline">
+  {% include blueprint-plate.svg %}
+  {%- for stage in site.data.manual.stages %}
+  {%- assign stage_total = stage.guides | size %}
+  <a class="stage stage-{{ forloop.index0 }}" data-part="{{ forloop.index0 }}" href="{{ '/docs/' | relative_url }}?stage={{ forloop.index0 }}" aria-label="{{ stage.name | escape }}, {{ stage.caption | escape }}, {{ stage_total }} guide{% if stage_total != 1 %}s{% endif %}">
+    <b>{{ stage.name | escape }}</b><span>{{ stage.caption | escape }}</span><em>{{ stage_total }} guide{% if stage_total != 1 %}s{% endif %} →</em></a>
+  {%- endfor %}
+</nav>

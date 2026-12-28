@@ -1,0 +1,18 @@
+{%- comment -%}One floor of the home page's blueprint, for a page heading. include.stage
+   picks it. include.all carries every floor, hidden, for main.js to choose from.
+   Without a floor only the drafting grid shows.{%- endcomment -%}
+{%- capture plate -%}{% include blueprint-plate.svg %}{%- endcapture -%}
+{%- assign pieces = plate | split: '<g class="part p' -%}
+{%- assign ground = pieces[0] | split: '<g class="gridlines">' | last -%}
+{%- assign last_piece = pieces | last -%}
+{%- assign views = '144 0 300 200|144 116 300 200|144 206 300 200|144 295 300 200' | split: '|' -%}
+<svg aria-hidden="true" class="plate intro-art" viewBox="{{ views[include.stage] | default: views[0] }}" data-views="{{ views | join: '|' }}" fill="none"{% if include.stage %} data-floor="{{ include.stage }}"{% endif %}><g class="gridlines">{{ ground }}
+{%- if include.stage or include.all -%}
+  {%- assign joins = last_piece | split: '<path class="join' -%}
+  {%- for join in joins offset: 1 -%}{%- assign join_end = join | split: '>' | first -%}<path class="join{{ join_end }}>{%- if join_end contains '/' -%}{%- else -%}</path>{%- endif -%}{%- endfor -%}
+  {%- for piece in pieces offset: 1 -%}
+    {%- assign number = piece | slice: 0 | plus: 0 -%}
+    {%- if include.all or number == include.stage -%}<g class="part p{{ piece | split: '<path class="join' | first }}{%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+</svg>

@@ -1,0 +1,17 @@
+{% assign tagged = site.docs | concat: site.posts %}
+{% assign tags = tagged | map: 'tags' | compact | uniq | sort %}
+<nav class="page-tags" aria-label="Jump to tag">
+  {% for tag in tags %}{% unless tag == empty %}
+    <a href="#{{ tag | replace: '/', '-' | url_encode | replace: '+', '%20' }}"><span>{{ tag | escape }}</span></a>
+  {% endunless %}{% endfor %}
+</nav>
+{% for tag in tags %}
+  {% if tag == empty %}{% continue %}{% endif %}
+  <h2 id="{{ tag | replace: '/', '-' | escape }}">#{{ tag | escape }}</h2>
+  {% for item in tagged %}{% if item.tags contains tag %}
+    <div class="tag-entry">
+      <a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a>
+      {% if item.collection == 'posts' %}<time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: "%B %d, %Y" }}</time>{% else %}<span>Guide</span>{% endif %}
+    </div>
+  {% endif %}{% endfor %}
+{% endfor %}

@@ -1,0 +1,9 @@
+{% capture href %}{% include guide-url.html key=include.item.url external=include.item.external_url %}{% endcapture %}
+<a href="{{ href }}">
+  {{ include.item.title | escape }}
+  {% unless include.summary %}
+    {% assign doc = site.docs | where: 'url', href | first %}
+    {% assign description = include.item.description | default: doc.description %}
+    {% if description %}<small>{{ description | escape }}</small>{% endif %}
+  {% endunless %}
+</a>
