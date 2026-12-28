@@ -60,7 +60,7 @@ tag_color: secondary # primary, info, success, warning, danger, secondary
 
 permalink: /:year/:title/
 markdown: kramdown
-exclude: [_site, CHANGELOG.md, LICENSE, README.md, vendor, jekyll.err, jekyll.out]
+exclude: [_site, build.sh, CHANGELOG.md, LICENSE, README.md, vendor, jekyll.err, jekyll.out]
 
 # Collections
 collections:
